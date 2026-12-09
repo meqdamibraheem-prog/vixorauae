@@ -440,7 +440,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
 window.addEventListener('hashchange',route);
 
 let l=null;try{l=(localStorage.getItem('vx-lang')||'').replace(/"/g,'')}catch(e){}if(l!=='ar'&&l!=='en')l=null;if(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr'}
-fetch('/store/products.json').then(r=>r.json()).then(d=>{D=d;for(const c in cart)if(!byC(c))delete cart[c];setLang(html.lang);setInterval(tick,30000)});
+fetch('/store/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;for(const c in cart)if(!byC(c))delete cart[c];setLang(html.lang);setInterval(tick,30000)});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/store/sw.js',{scope:'/store/'}).catch(()=>{})}
 }
 </script>
