@@ -326,7 +326,7 @@ function home(){
     <h1>${T('ألعاب تصنع أجمل الذكريات، مع التوصيل والتركيب','Play that makes memories, delivered and installed')}</h1>
     <p>${T('ملاعب، زحاليق، مراجيح، ترامبولين، ألعاب منفوخة وأثاث أطفال لبيتك أو حضانتك أو مشروعك في كل الإمارات.','Playgrounds, slides, swings, trampolines, inflatables and kids furniture for homes, nurseries and projects across the UAE.')}</p>
     ${c?`<div class="ccd" aria-label="countdown"><div><b>${c.d}</b><span>${T('يوم','days')}</span></div><div><b>${c.h}</b><span>${T('ساعة','hrs')}</span></div><div><b>${c.m}</b><span>${T('دقيقة','min')}</span></div></div>`:''}
-    <div class="cta"><a class="btn b-sun" href="#deals">${T('تسوّق العروض','Shop the offers')}</a><a class="btn b-w" href="#c-playground">${T('ألعاب الحدائق','Playgrounds')}</a></div>
+    <div class="cta"><a class="btn b-sun" href="#deals">${on?T('تسوّق العروض','Shop the offers'):T('تسوّق كل المنتجات','Shop all products')}</a><a class="btn b-w" href="#c-playground">${T('ألعاب الحدائق','Playgrounds')}</a></div>
   </div><div class="collage"><a class="c c1" href="#p-VX-048"><img src="${src('VX-048')}" alt=""></a><a class="c c2" href="#p-VX-246"><img src="${src('VX-246')}" alt=""></a><a class="c c3" href="#p-VX-239"><img src="${src('VX-239')}" alt="">${on?`<span class="pr">${T('خصم 12%','-12%')}</span>`:''}</a></div></div></section>
   <section class="usp"><div class="wrap">
     <div><i>🚚</i><span><b>${T('توصيل وتركيب','Delivery & installation')}</b>${T('في كل الإمارات','Across the UAE')}</span></div>
@@ -392,7 +392,7 @@ function route(){
   if(!h){out=home()}
   else if(h.startsWith('c-')&&cat(h.slice(2))){const k=h.slice(2);nav(k);LIST=D.items.filter(i=>i.k===k&&!i.x);out=listing(cname(k),LIST,cname(k))}
   else if(h.startsWith('p-')){out=product(h.slice(2))}
-  else if(h==='deals'){nav('');LIST=D.items.filter(i=>!i.x).sort((a,b)=>(b.r-b.o)-(a.r-a.o));out=listing(offerOn()?T('كل عروض عيد الاتحاد','All Eid Al Etihad deals'):T('كل المنتجات','All products'),LIST,T('العروض','Deals'))}
+  else if(h==='deals'){nav('');LIST=D.items.filter(i=>!i.x).sort((a,b)=>(b.r-b.o)-(a.r-a.o));out=listing(offerOn()?T('كل عروض عيد الاتحاد','All Eid Al Etihad deals'):T('كل المنتجات','All products'),LIST,offerOn()?T('العروض','Deals'):T('كل المنتجات','All products'))}
   else if(h==='wishlist'){nav('');LIST=wl.map(byC).filter(Boolean);out=listing(T('قائمة المفضلة','Wishlist'),LIST,T('المفضلة','Wishlist'))}
   else if(h==='search'){nav('');LIST=D.items.filter(i=>!i.x&&match(i,q));out=listing(T('نتائج البحث: ','Search results: ')+q,LIST,T('بحث','Search'))}
   else if(h==='policies'){out=policies()}
