@@ -415,7 +415,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 function openCart(o){$('#drawer').classList.toggle('open',o);$('#ov').classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o)}
 function addC(c,n){cart[c]=(cart[c]||0)+n;st.set('vx-cart',cart);renderCart();document.querySelectorAll(`[data-add="${c}"]`).forEach(b=>{b.classList.add('in');b.textContent=T('في السلة ✓','In cart ✓')});toast(T('أُضيف إلى السلة: ','Added to cart: ')+c)}
 function tick(){const c=countdown(),b=$('#tbOffer');if(!b)return;b.hidden=!c;if(c)$('#cd1').textContent=T(`${c.d} يوم ${c.h} ساعة ${c.m} دقيقة`,`${c.d}d ${c.h}h ${c.m}m`)}
-function setLang(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr';st.set('vx-lang',l);$('#q').placeholder=T('ابحث عن لعبة أو كود، مثلاً زحليقة أو VX-001','Search toys or codes, e.g. slide or VX-001');route();renderCart()}
+function setLang(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('vx-lang',l)}catch(e){}$('#q').placeholder=T('ابحث عن لعبة أو كود، مثلاً زحليقة أو VX-001','Search toys or codes, e.g. slide or VX-001');route();renderCart()}
 
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-add]');if(a){addC(a.dataset.add,1);return}
@@ -439,7 +439,7 @@ $('#ov').addEventListener('click',()=>openCart(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
 window.addEventListener('hashchange',route);
 
-const l=st.get('vx-lang',null);if(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr'}
+let l=null;try{l=(localStorage.getItem('vx-lang')||'').replace(/"/g,'')}catch(e){}if(l!=='ar'&&l!=='en')l=null;if(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr'}
 fetch('/store/products.json').then(r=>r.json()).then(d=>{D=d;for(const c in cart)if(!byC(c))delete cart[c];setLang(html.lang);setInterval(tick,30000)});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/store/sw.js',{scope:'/store/'}).catch(()=>{})}
 }

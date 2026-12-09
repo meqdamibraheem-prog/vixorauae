@@ -396,7 +396,7 @@ footer .f-brand img{width:40px;height:40px}
 (function(){
   var html=document.documentElement;
   function setLang(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('vx-lang',l)}catch(e){}}
-  try{var s=localStorage.getItem('vx-lang');if(s)setLang(s)}catch(e){}
+  try{var s=(localStorage.getItem('vx-lang')||'').replace(/"/g,'');if(s==='ar'||s==='en')setLang(s)}catch(e){}
   document.getElementById('langBtn').addEventListener('click',function(){setLang(html.lang==='ar'?'en':'ar')});
   var mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
   mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
