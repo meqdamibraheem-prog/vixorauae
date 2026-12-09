@@ -334,10 +334,10 @@ function home(){
     <div><i>💳</i><span><b>${T('قسّطها','Pay in instalments')}</b>${T('مع تابي وتمارا','With Tabby & Tamara')}</span></div>
     <div><i>💬</i><span><b>${T('استشارة مجانية','Free advice')}</b>${T('على الواتساب','On WhatsApp')}</span></div>
   </div></section>`;
-  const cats=`<section class="sec"><div class="wrap"><div class="sh"><h2>${T('تسوّق حسب القسم','Shop by category')}</h2></div><div class="cats">`+D.cats.map(c=>{const n=D.items.filter(i=>i.k===c.k).length;return `<a class="cat" href="#c-${c.k}"><img loading="lazy" src="${src(CATIMG[c.k])}" alt=""><b>${esc(T(CATAR[c.k]||c.ar,c.en))}</b><span>${n} ${T('منتج','items')}</span></a>`}).join('')+`</div></div></section>`;
-  const best=D.items.slice().sort((a,b)=>(b.r-b.o)-(a.r-a.o)).slice(0,10);
+  const cats=`<section class="sec"><div class="wrap"><div class="sh"><h2>${T('تسوّق حسب القسم','Shop by category')}</h2></div><div class="cats">`+D.cats.map(c=>{const n=D.items.filter(i=>i.k===c.k&&!i.x).length;return `<a class="cat" href="#c-${c.k}"><img loading="lazy" src="${src(CATIMG[c.k])}" alt=""><b>${esc(T(CATAR[c.k]||c.ar,c.en))}</b><span>${n} ${T('منتج','items')}</span></a>`}).join('')+`</div></div></section>`;
+  const best=D.items.filter(i=>!i.x).slice().sort((a,b)=>(b.r-b.o)-(a.r-a.o)).slice(0,10);
   const deals=`<section class="sec"><div class="wrap"><div class="sh"><h2>${on?T('أقوى عروض عيد الاتحاد','Top Eid Al Etihad deals'):T('منتجات مميزة','Featured products')}<small>${on?T('أكبر توفير بالدرهم','Biggest savings in AED'):''}</small></h2><a href="#deals">${T('عرض الكل','View all')}</a></div><div class="rail">${best.map(card).join('')}</div></div></section>`;
-  const rows=D.cats.map(c=>{const its=D.items.filter(i=>i.k===c.k).slice(0,10);return `<section class="sec"><div class="wrap"><div class="sh"><h2>${esc(T(c.ar,c.en))}</h2><a href="#c-${c.k}">${T('عرض الكل','View all')} (${D.items.filter(i=>i.k===c.k).length})</a></div><div class="rail">${its.map(card).join('')}</div></div></section>`}).join('');
+  const rows=D.cats.map(c=>{const its=D.items.filter(i=>i.k===c.k&&!i.x).slice(0,10);return `<section class="sec"><div class="wrap"><div class="sh"><h2>${esc(T(c.ar,c.en))}</h2><a href="#c-${c.k}">${T('عرض الكل','View all')} (${D.items.filter(i=>i.k===c.k&&!i.x).length})</a></div><div class="rail">${its.map(card).join('')}</div></div></section>`}).join('');
   const custom=`<section class="sec"><div class="wrap"><div class="bar" style="padding:20px 22px;justify-content:space-between"><span style="flex:1 1 380px"><b style="font-size:17px">${T('مشاريع حسب الطلب','Custom projects')}</b><br>${T('ألعاب خشبية، أرضيات مطاطية EPDM من 235 د.إ/م²، مظلات من 225 د.إ/م²، ألعاب إسفنجية وملاعب رياضية حسب مساحتك.','Custom wooden play, EPDM flooring from 235 AED/m², shades from 225 AED/m², soft play and sports courts made to your space.')}</span><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello Vixora, I would like a quotation for a custom project.')}">${T('اطلب عرض سعر','Request a quote')}</a></div></div></section>`;
   return hero+cats+deals+custom+rows;
 }
@@ -361,7 +361,7 @@ function match(i,s){s=s.toLowerCase().trim();if(!s)return true;const h=(i.c+' '+
 function product(c){
   const it=byC(c);if(!it)return `<p class="empty">${T('المنتج غير موجود','Product not found')}</p>`;
   nav(it.k);const on=offerOn(),p=price(it),inC=cart[c];
-  const rel=D.items.filter(i=>i.k===it.k&&i.c!==c).slice(0,10);
+  const rel=D.items.filter(i=>i.k===it.k&&i.c!==c&&!i.x).slice(0,10);
   const msg=encodeURIComponent(`Hello Vixora, I'm interested in ${it.c} – ${it.ne}`);
   return `<div class="wrap"><div class="crumbs"><a href="#">${T('الرئيسية','Home')}</a> / <a href="#c-${it.k}">${esc(cname(it.k))}</a> / ${it.c}</div>
   <div class="pd"><div class="big">${on?`<span class="badge" style="font-size:14px">${T('خصم 12%','-12%')}</span>`:''}<img src="${src(c)}" alt="${esc(nm(it))}">${heart(c)}</div>
@@ -390,11 +390,11 @@ function paidView(id){
 function route(){
   if(!D)return;const h=decodeURIComponent(location.hash.slice(1));let out='';LIST=[];
   if(!h){out=home()}
-  else if(h.startsWith('c-')&&cat(h.slice(2))){const k=h.slice(2);nav(k);LIST=D.items.filter(i=>i.k===k);out=listing(cname(k),LIST,cname(k))}
+  else if(h.startsWith('c-')&&cat(h.slice(2))){const k=h.slice(2);nav(k);LIST=D.items.filter(i=>i.k===k&&!i.x);out=listing(cname(k),LIST,cname(k))}
   else if(h.startsWith('p-')){out=product(h.slice(2))}
-  else if(h==='deals'){nav('');LIST=D.items.slice().sort((a,b)=>(b.r-b.o)-(a.r-a.o));out=listing(offerOn()?T('كل عروض عيد الاتحاد','All Eid Al Etihad deals'):T('كل المنتجات','All products'),LIST,T('العروض','Deals'))}
+  else if(h==='deals'){nav('');LIST=D.items.filter(i=>!i.x).sort((a,b)=>(b.r-b.o)-(a.r-a.o));out=listing(offerOn()?T('كل عروض عيد الاتحاد','All Eid Al Etihad deals'):T('كل المنتجات','All products'),LIST,T('العروض','Deals'))}
   else if(h==='wishlist'){nav('');LIST=wl.map(byC).filter(Boolean);out=listing(T('قائمة المفضلة','Wishlist'),LIST,T('المفضلة','Wishlist'))}
-  else if(h==='search'){nav('');LIST=D.items.filter(i=>match(i,q));out=listing(T('نتائج البحث: ','Search results: ')+q,LIST,T('بحث','Search'))}
+  else if(h==='search'){nav('');LIST=D.items.filter(i=>!i.x&&match(i,q));out=listing(T('نتائج البحث: ','Search results: ')+q,LIST,T('بحث','Search'))}
   else if(h==='policies'){out=policies()}
   else if(h.startsWith('paid-')){nav('');out=paidView(h.slice(5))}
   else if(h==='pay-cancel'||h==='pay-failed'){nav('');out=`<div class="wrap pol"><h1>${h==='pay-cancel'?T('تم إلغاء الدفع','Payment cancelled'):T('لم يتم الدفع','Payment failed')}</h1><p>${T('ما انخصم أي مبلغ. سلتك محفوظة، فيك تحاول مرة تانية أو تطلب عبر الواتساب.','Nothing was charged. Your cart is saved; try again or order on WhatsApp.')}</p><p style="margin-top:16px"><button class="btn b-v" onclick="document.getElementById('cartBtn').click()">${T('افتح السلة','Open cart')}</button></p></div>`}
@@ -402,7 +402,7 @@ function route(){
   $('#main').innerHTML=out;if(LIST.length||$('#grid')){if($('#sort'))$('#sort').value=st.get('vx-sort','f');drawGrid()}
   window.scrollTo(0,0);tick();
 }
-function totals(){let sub=0,n=0;for(const c in cart){const it=byC(c);if(it){sub+=price(it)*cart[c];n+=cart[c]}}const del=n?D.delivery:0,vat=(sub+del)*D.vat;return{sub,del,vat,tot:sub+del+vat,n}}
+function totals(){let sub=0,n=0;for(const c in cart){const it=byC(c);if(it){sub+=price(it)*cart[c];n+=cart[c]}}const del=Object.keys(cart).some(c=>c!=='VX-TEST')?D.delivery:0,vat=(sub+del)*D.vat;return{sub,del,vat,tot:sub+del+vat,n}}
 function renderCart(){
   if(!D)return;const t=totals(),c2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   $('#cartN').textContent=t.n;$('#cartT').textContent=fmt(t.sub)+' '+cur();$('#wlN').textContent=wl.length;
