@@ -50,6 +50,8 @@ html[dir="rtl"] body{line-height:1.8}
 .nav{display:flex;gap:26px;margin-inline-start:auto}
 .nav a{text-decoration:none;font-weight:500;font-size:15.5px;color:var(--ink-soft)}
 .nav a:hover{color:var(--violet)}
+.nav a.nav-store{background:var(--sun,#FFC531);color:#24123F;font-weight:700;padding:7px 14px;border-radius:999px}
+.nav a.nav-store:hover{color:#24123F;filter:brightness(.95)}
 .lang{border:1.5px solid #DCD2F2;background:none;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
 .lang:hover{border-color:var(--violet)}
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;border-radius:999px;padding:13px 24px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
@@ -191,6 +193,7 @@ footer .f-brand img{width:40px;height:40px}
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Vixora home"><img src="logo-full.jpg" alt="Vixora Entertainment Trading F.Z.C"></a>
     <nav class="nav" id="nav">
+      <a class="nav-store" href="/store/"><span lang="en">🛒 Store</span><span lang="ar">🛒 المتجر</span></a>
       <a href="#products"><span lang="en">Products</span><span lang="ar">المنتجات</span></a>
       <a href="#sectors"><span lang="en">Who we serve</span><span lang="ar">لمن نعمل</span></a>
       <a href="#projects"><span lang="en">Projects</span><span lang="ar">المشاريع</span></a>
@@ -219,7 +222,7 @@ footer .f-brand img{width:40px;height:40px}
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
             <span lang="en">Request a quote on WhatsApp</span><span lang="ar">اطلب عرض سعر عبر واتساب</span>
           </a>
-          <a class="btn btn-ghost" href="#products"><span lang="en">See what we install</span><span lang="ar">تعرّف على منتجاتنا</span></a>
+          <a class="btn btn-ghost" href="/store/"><span lang="en">Shop online</span><span lang="ar">تسوّق من المتجر</span></a>
         </div>
         <div class="served" aria-label="Sectors">
           <span class="chip"><span lang="en">Villas</span><span lang="ar">الفلل</span></span>
