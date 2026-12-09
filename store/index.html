@@ -62,7 +62,7 @@ html[dir=rtl] .cartb{padding:6px 8px 6px 14px}
 <div class="tb"><div class="wrap">
   <a href="tel:+971501490844">📞 <span dir="ltr">050 149 0844</span></a>
   <a class="hide-m" href="https://wa.me/971501490844" target="_blank" rel="noopener"><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a>
-  <span class="mid" id="tbOffer" hidden><span lang="ar">عرض عيد الاتحاد: خصم 12% على كل المنتجات</span><span lang="en">Eid Al Etihad offer: 12% off everything</span><span class="cd" id="cd1"></span></span>
+  <span class="mid" id="tbOffer" hidden><span lang="ar">عرض نهاية السنة: خصم 10% على كل المنتجات</span><span lang="en">Year-end offer: 10% off everything</span><span class="cd" id="cd1"></span></span>
   <button class="lang" id="langBtn" type="button"><span lang="ar">English</span><span lang="en">العربية</span></button>
 </div></div>
 
@@ -284,7 +284,7 @@ html[dir="rtl"] .drawer{transform:translateX(-105%)}
 
 <script>
 {
-const IMGBASE='/store/img/', WA='971501490844', PAY_URL='https://vixora-pay.meqdam-ibraheem.workers.dev', PAY_MAX=20000;
+const IMGBASE='/store/img/', WA='971501490844', PAY_URL='https://vixora-pay.meqdam-ibraheem.workers.dev', PAY_MAX=Infinity;
 const html=document.documentElement, $=s=>document.querySelector(s);
 let D=null, IMG={}, cart={}, wl=[], q='';
 const EM=[['دبي','Dubai'],['أبوظبي','Abu Dhabi'],['الشارقة','Sharjah'],['عجمان','Ajman'],['أم القيوين','Umm Al Quwain'],['رأس الخيمة','Ras Al Khaimah'],['الفجيرة','Fujairah'],['العين','Al Ain']];
@@ -309,7 +309,7 @@ const CATAR={softplay:'ألعاب إسفنجية وأرضيات'};
 function heart(c){const on=wl.includes(c);return `<button class="heart${on?' on':''}" data-wl="${c}" aria-label="Wishlist"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></button>`}
 function card(it){
   const on=offerOn(), inC=cart[it.c];
-  return `<article class="card"><a class="ph" href="#p-${it.c}">${on?`<span class="badge">${T('خصم 12%','-12%')}</span>`:''}<img loading="lazy" src="${src(it.c)}" alt="${esc(nm(it))}"></a>${heart(it.c)}<div class="bd"><a class="nm" href="#p-${it.c}">${esc(nm(it))}</a><div class="meta">${it.c}${it.d?' · '+esc(it.d):''}</div><div class="price"><span class="now">${fmt(price(it))} <small>${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span>`:''}</div><button class="add${inC?' in':''}" data-add="${it.c}">${inC?T('في السلة ✓','In cart ✓'):T('أضف إلى السلة','Add to cart')}</button></div></article>`;
+  return `<article class="card"><a class="ph" href="#p-${it.c}">${on?`<span class="badge">${T('خصم 10%','-10%')}</span>`:''}<img loading="lazy" src="${src(it.c)}" alt="${esc(nm(it))}"></a>${heart(it.c)}<div class="bd"><a class="nm" href="#p-${it.c}">${esc(nm(it))}</a><div class="meta">${it.c}${it.d?' · '+esc(it.d):''}</div><div class="price"><span class="now">${fmt(price(it))} <small>${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span>`:''}</div><button class="add${inC?' in':''}" data-add="${it.c}">${inC?T('في السلة ✓','In cart ✓'):T('أضف إلى السلة','Add to cart')}</button></div></article>`;
 }
 function nav(cur){
   $('#nav').innerHTML=`<a href="#" class="${!cur?'on':''}">${T('الرئيسية','Home')}</a>`+D.cats.map(c=>`<a href="#c-${c.k}" class="${cur===c.k?'on':''}">${esc(T(c.ar,c.en))}</a>`).join('');
@@ -322,12 +322,12 @@ function countdown(){
 function home(){
   nav('');const on=offerOn(),c=countdown();
   const hero=`<section class="hero"><div class="wrap"><div>
-    ${on?`<span class="tag">${T('عرض عيد الاتحاد · خصم 12%','Eid Al Etihad · 12% off')}</span>`:''}
+    ${on?`<span class="tag">${T('عرض نهاية السنة · خصم 10%','Year-end offer · 10% off')}</span>`:''}
     <h1>${T('ألعاب تصنع أجمل الذكريات، مع التوصيل والتركيب','Play that makes memories, delivered and installed')}</h1>
     <p>${T('ملاعب، زحاليق، مراجيح، ترامبولين، ألعاب منفوخة وأثاث أطفال لبيتك أو حضانتك أو مشروعك في كل الإمارات.','Playgrounds, slides, swings, trampolines, inflatables and kids furniture for homes, nurseries and projects across the UAE.')}</p>
     ${c?`<div class="ccd" aria-label="countdown"><div><b>${c.d}</b><span>${T('يوم','days')}</span></div><div><b>${c.h}</b><span>${T('ساعة','hrs')}</span></div><div><b>${c.m}</b><span>${T('دقيقة','min')}</span></div></div>`:''}
     <div class="cta"><a class="btn b-sun" href="#deals">${on?T('تسوّق العروض','Shop the offers'):T('تسوّق كل المنتجات','Shop all products')}</a><a class="btn b-w" href="#c-playground">${T('ألعاب الحدائق','Playgrounds')}</a></div>
-  </div><div class="collage"><a class="c c1" href="#p-VX-048"><img src="${src('VX-048')}" alt=""></a><a class="c c2" href="#p-VX-246"><img src="${src('VX-246')}" alt=""></a><a class="c c3" href="#p-VX-239"><img src="${src('VX-239')}" alt="">${on?`<span class="pr">${T('خصم 12%','-12%')}</span>`:''}</a></div></div></section>
+  </div><div class="collage"><a class="c c1" href="#p-VX-048"><img src="${src('VX-048')}" alt=""></a><a class="c c2" href="#p-VX-246"><img src="${src('VX-246')}" alt=""></a><a class="c c3" href="#p-VX-239"><img src="${src('VX-239')}" alt="">${on?`<span class="pr">${T('خصم 10%','-10%')}</span>`:''}</a></div></div></section>
   <section class="usp"><div class="wrap">
     <div><i>🚚</i><span><b>${T('توصيل وتركيب','Delivery & installation')}</b>${T('في كل الإمارات','Across the UAE')}</span></div>
     <div><i>🛡️</i><span><b>${T('ضمان سنة','1-year warranty')}</b>${T('ضد عيوب التصنيع','Against manufacturing defects')}</span></div>
@@ -336,7 +336,7 @@ function home(){
   </div></section>`;
   const cats=`<section class="sec"><div class="wrap"><div class="sh"><h2>${T('تسوّق حسب القسم','Shop by category')}</h2></div><div class="cats">`+D.cats.map(c=>{const n=D.items.filter(i=>i.k===c.k&&!i.x).length;return `<a class="cat" href="#c-${c.k}"><img loading="lazy" src="${src(CATIMG[c.k])}" alt=""><b>${esc(T(CATAR[c.k]||c.ar,c.en))}</b><span>${n} ${T('منتج','items')}</span></a>`}).join('')+`</div></div></section>`;
   const best=D.items.filter(i=>!i.x).slice().sort((a,b)=>(b.r-b.o)-(a.r-a.o)).slice(0,10);
-  const deals=`<section class="sec"><div class="wrap"><div class="sh"><h2>${on?T('أقوى عروض عيد الاتحاد','Top Eid Al Etihad deals'):T('منتجات مميزة','Featured products')}<small>${on?T('أكبر توفير بالدرهم','Biggest savings in AED'):''}</small></h2><a href="#deals">${T('عرض الكل','View all')}</a></div><div class="rail">${best.map(card).join('')}</div></div></section>`;
+  const deals=`<section class="sec"><div class="wrap"><div class="sh"><h2>${on?T('أقوى عروض نهاية السنة','Top year-end deals'):T('منتجات مميزة','Featured products')}<small>${on?T('أكبر توفير بالدرهم','Biggest savings in AED'):''}</small></h2><a href="#deals">${T('عرض الكل','View all')}</a></div><div class="rail">${best.map(card).join('')}</div></div></section>`;
   const rows=D.cats.map(c=>{const its=D.items.filter(i=>i.k===c.k&&!i.x).slice(0,10);return `<section class="sec"><div class="wrap"><div class="sh"><h2>${esc(T(c.ar,c.en))}</h2><a href="#c-${c.k}">${T('عرض الكل','View all')} (${D.items.filter(i=>i.k===c.k&&!i.x).length})</a></div><div class="rail">${its.map(card).join('')}</div></div></section>`}).join('');
   const custom=`<section class="sec"><div class="wrap"><div class="bar" style="padding:20px 22px;justify-content:space-between"><span style="flex:1 1 380px"><b style="font-size:17px">${T('مشاريع حسب الطلب','Custom projects')}</b><br>${T('ألعاب خشبية، أرضيات مطاطية EPDM من 235 د.إ/م²، مظلات من 225 د.إ/م²، ألعاب إسفنجية وملاعب رياضية حسب مساحتك.','Custom wooden play, EPDM flooring from 235 AED/m², shades from 225 AED/m², soft play and sports courts made to your space.')}</span><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello Vixora, I would like a quotation for a custom project.')}">${T('اطلب عرض سعر','Request a quote')}</a></div></div></section>`;
   return hero+cats+deals+custom+rows;
@@ -364,7 +364,7 @@ function product(c){
   const rel=D.items.filter(i=>i.k===it.k&&i.c!==c&&!i.x).slice(0,10);
   const msg=encodeURIComponent(`Hello Vixora, I'm interested in ${it.c} – ${it.ne}`);
   return `<div class="wrap"><div class="crumbs"><a href="#">${T('الرئيسية','Home')}</a> / <a href="#c-${it.k}">${esc(cname(it.k))}</a> / ${it.c}</div>
-  <div class="pd"><div class="big">${on?`<span class="badge" style="font-size:14px">${T('خصم 12%','-12%')}</span>`:''}<img src="${src(c)}" alt="${esc(nm(it))}">${heart(c)}</div>
+  <div class="pd"><div class="big">${on?`<span class="badge" style="font-size:14px">${T('خصم 10%','-10%')}</span>`:''}<img src="${src(c)}" alt="${esc(nm(it))}">${heart(c)}</div>
   <div><h1>${esc(nm(it))}</h1><div class="code">${T('كود المنتج','Product code')}: <b>${it.c}</b></div>
   <div class="pp"><span class="now">${fmt(p)} <small style="font-size:16px">${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span><span class="sv">${T('وفّر','Save')} ${fmt(it.r-it.o)} ${cur()}</span>`:''}</div>
   <div class="vat">${T('السعر غير شامل ضريبة القيمة المضافة 5% والتوصيل والتركيب (500 د.إ للطلب)','Excludes 5% VAT and delivery & installation (500 AED per order)')}</div>
@@ -392,7 +392,7 @@ function route(){
   if(!h){out=home()}
   else if(h.startsWith('c-')&&cat(h.slice(2))){const k=h.slice(2);nav(k);LIST=D.items.filter(i=>i.k===k&&!i.x);out=listing(cname(k),LIST,cname(k))}
   else if(h.startsWith('p-')){out=product(h.slice(2))}
-  else if(h==='deals'){nav('');LIST=D.items.filter(i=>!i.x).sort((a,b)=>(b.r-b.o)-(a.r-a.o));out=listing(offerOn()?T('كل عروض عيد الاتحاد','All Eid Al Etihad deals'):T('كل المنتجات','All products'),LIST,offerOn()?T('العروض','Deals'):T('كل المنتجات','All products'))}
+  else if(h==='deals'){nav('');LIST=D.items.filter(i=>!i.x).sort((a,b)=>(b.r-b.o)-(a.r-a.o));out=listing(offerOn()?T('كل عروض نهاية السنة','All year-end deals'):T('كل المنتجات','All products'),LIST,offerOn()?T('العروض','Deals'):T('كل المنتجات','All products'))}
   else if(h==='wishlist'){nav('');LIST=wl.map(byC).filter(Boolean);out=listing(T('قائمة المفضلة','Wishlist'),LIST,T('المفضلة','Wishlist'))}
   else if(h==='search'){nav('');LIST=D.items.filter(i=>!i.x&&match(i,q));out=listing(T('نتائج البحث: ','Search results: ')+q,LIST,T('بحث','Search'))}
   else if(h==='policies'){out=policies()}
