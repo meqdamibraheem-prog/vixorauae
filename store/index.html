@@ -429,7 +429,7 @@ document.addEventListener('change',e=>{if(e.target.id==='sort'){st.set('vx-sort'
 document.addEventListener('input',e=>{if(e.target.id==='fmin'||e.target.id==='fmax')drawGrid()});
 document.addEventListener('submit',async e=>{if(e.target.id!=='coForm')return;e.preventDefault();if(!PAY_URL)return;
   const f=new FormData(e.target),c=Object.fromEntries(f.entries());CU=c;st.set('vx-cu',c);const b=e.target.querySelector('button');b.disabled=true;b.textContent=T('جاري التحويل لصفحة الدفع...','Opening payment page...');$('#coErr').textContent='';
-  try{const r=await fetch(PAY_URL+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,customer:c})});const j=await r.json();if(!r.ok||!j.redirect_url)throw new Error(j.error||r.status);st.set('vx-last',{items:cart,customer:c,total:j.total,id:j.id});location.href=j.redirect_url}
+  try{const r=await fetch(PAY_URL+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,customer:c})});const j=await r.json();if(!r.ok||!j.redirect_url)throw new Error(j.error||r.status);st.set('vx-last',{items:cart,customer:c,total:j.total,id:j.id});location.href=j.redirect_url;setTimeout(resetPay,3000)}
   catch(err){if(String(err.message)==='limit'){b.disabled=true;$('#coErr').textContent=T('هالطلب أكبر من حد الدفع أونلاين حالياً. ابعته على الواتساب ومنبعتلك رابط الدفع.','This order is above the current online payment limit. Send it on WhatsApp and we will send you a payment link.');return}b.disabled=false;b.textContent=T('ادفع الآن بالبطاقة أو Apple Pay','Pay now by card or Apple Pay');$('#coErr').textContent=T('ما قدرنا نفتح صفحة الدفع. جرّب مرة تانية أو اطلب عبر الواتساب.','Could not open the payment page. Try again or order on WhatsApp.')}});
 $('#srch').addEventListener('submit',e=>{e.preventDefault();q=$('#q').value;if(location.hash==='#search')route();else location.hash='search'});
 $('#langBtn').addEventListener('click',()=>setLang(ar()?'en':'ar'));
@@ -439,7 +439,10 @@ $('#ov').addEventListener('click',()=>openCart(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
 window.addEventListener('hashchange',route);
 // Coming back from the payment page with the browser Back button: rebuild the cart so the pay button works again.
+function resetPay(){const b=document.querySelector('#coForm button[type=submit]');if(b&&b.disabled&&PAY_URL&&totals().tot<=PAY_MAX){b.disabled=false;b.textContent=T('ادفع الآن بالبطاقة أو Apple Pay','Pay now by card or Apple Pay')}}
 window.addEventListener('pageshow',e=>{if(D){cart=st.get('vx-cart',{})||{};renderCart();if(e.persisted)route()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(resetPay,300)});
+window.addEventListener('focus',()=>setTimeout(resetPay,300));
 
 let l=null;try{l=(localStorage.getItem('vx-lang')||'').replace(/"/g,'')}catch(e){}if(l!=='ar'&&l!=='en')l=null;if(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr'}
 fetch('/store/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;for(const c in cart)if(!byC(c))delete cart[c];setLang(html.lang);setInterval(tick,30000)});
