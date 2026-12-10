@@ -171,6 +171,8 @@ main{min-height:60vh}
 .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin-top:auto;padding-top:6px}
 .price .now{font-size:19px;font-weight:700;white-space:nowrap}
 .price .now small{font-size:12.5px;font-weight:500}
+.now sup{font-size:.5em;font-weight:600;vertical-align:.75em;line-height:0;margin-inline-start:1px}
+html[dir=rtl] .now{direction:ltr;unicode-bidi:isolate}
 .price .was{font-size:13.5px;color:#9A8DB0;text-decoration:line-through;white-space:nowrap}
 .add{margin-top:10px;width:100%;border-radius:999px;background:var(--v);color:#fff;font-weight:600;padding:9px;font-size:14.5px;min-height:40px}
 .add:hover{background:var(--vd)}
@@ -353,7 +355,7 @@ const CATAR={softplay:'ألعاب إسفنجية وأرضيات'};
 function heart(c){const on=wl.includes(c);return `<button class="heart${on?' on':''}" data-wl="${c}" aria-label="Wishlist"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></button>`}
 function card(it){
   const on=offerOn(), inC=cart[it.c];
-  return `<article class="card"><a class="ph" href="#p-${it.c}">${on&&it.p?`<span class="badge">${T('خصم '+it.p+'%','-'+it.p+'%')}</span>`:''}<img loading="lazy" src="${src(it.c)}" alt="${esc(nm(it))}"></a>${heart(it.c)}<div class="bd"><a class="nm" href="#p-${it.c}">${esc(nm(it))}</a><div class="meta">${it.c}${it.d?' · '+esc(it.d):''}</div><div class="price"><span class="now">${fmt(price(it))} <small>${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span>`:''}</div><button class="add${inC?' in':''}" data-add="${it.c}">${inC?T('في السلة ✓','In cart ✓'):T('أضف إلى السلة','Add to cart')}</button></div></article>`;
+  return `<article class="card"><a class="ph" href="#p-${it.c}">${on&&it.p?`<span class="badge">${T('خصم '+it.p+'%','-'+it.p+'%')}</span>`:''}<img loading="lazy" src="${src(it.c)}" alt="${esc(nm(it))}"></a>${heart(it.c)}<div class="bd"><a class="nm" href="#p-${it.c}">${esc(nm(it))}</a><div class="meta">${it.c}${it.d?' · '+esc(it.d):''}</div><div class="price"><span class="now">${fmt(price(it))}<sup>00</sup> <small>${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span>`:''}</div><button class="add${inC?' in':''}" data-add="${it.c}">${inC?T('في السلة ✓','In cart ✓'):T('أضف إلى السلة','Add to cart')}</button></div></article>`;
 }
 function nav(cur){
   $('#nav').innerHTML=`<a href="#" class="${!cur?'on':''}">${T('الرئيسية','Home')}</a>`+D.cats.map(c=>`<a href="#c-${c.k}" class="${cur===c.k?'on':''}">${esc(T(c.ar,c.en))}</a>`).join('');
@@ -410,7 +412,7 @@ function product(c){
   return `<div class="wrap"><div class="crumbs"><a href="#">${T('الرئيسية','Home')}</a> / <a href="#c-${it.k}">${esc(cname(it.k))}</a> / ${it.c}</div>
   <div class="pd"><div class="big">${on&&it.p?`<span class="badge" style="font-size:14px">${T('خصم '+it.p+'%','-'+it.p+'%')}</span>`:''}<img src="${src(c)}" alt="${esc(nm(it))}">${heart(c)}</div>
   <div><h1>${esc(nm(it))}</h1><div class="code">${T('كود المنتج','Product code')}: <b>${it.c}</b></div>
-  <div class="pp"><span class="now">${fmt(p)} <small style="font-size:16px">${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span><span class="sv">${T('وفّر','Save')} ${fmt(it.r-it.o)} ${cur()}</span>`:''}</div>
+  <div class="pp"><span class="now">${fmt(p)}<sup>00</sup> <small style="font-size:16px">${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span><span class="sv">${T('وفّر','Save')} ${fmt(it.r-it.o)} ${cur()}</span>`:''}</div>
   <div class="vat">${T('السعر غير شامل ضريبة القيمة المضافة 5%. التوصيل والتركيب AED 500 للطلب، ومجاناً للطلبات من AED 3,500','Excludes 5% VAT. Delivery & installation 500 AED per order, free on orders from AED 3,500')}</div>
   <div class="inst">${T('قسّطها مع','Split it with')} <b>tabby</b> ${T('أو','or')} <b>tamara</b> ${T('حسب موافقتهم، برابط نرسله لك على الواتساب','(subject to approval), via a link we send on WhatsApp')}</div>
   <dl><dt>${T('القسم','Category')}</dt><dd><a href="#c-${it.k}" style="color:var(--v)">${esc(cname(it.k))}</a></dd>${it.d?`<dt>${T('المقاس','Size')}</dt><dd dir="ltr" style="text-align:start">${esc(it.d)}</dd>`:''}<dt>${T('الاسم بالإنجليزي','English name')}</dt><dd>${esc(it.ne)}</dd></dl>
