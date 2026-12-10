@@ -65,13 +65,14 @@ html[dir=rtl] .cartb{padding:6px 8px 6px 14px}
 .hlang:hover{border-color:var(--v);color:var(--v)}
 .hlang svg{width:18px;height:18px}
 .fsb{background:var(--mist);border-top:1px solid var(--line);font-size:14px}
-.fsb .wrap{display:flex;align-items:center;gap:8px 16px;padding-top:9px;padding-bottom:10px;flex-wrap:wrap}
-.fsb .tx{flex:1 1 260px}.fsb .tx b{color:var(--v)}
-.fsb .tr{flex:1 1 220px;height:9px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.fsb .wrap{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:9px;padding-bottom:11px;text-align:center}
+.fsb .tx b{color:var(--v)}
+.fsb .tx button{margin-inline-start:10px;text-decoration:underline;text-underline-offset:3px}
+.fsb .tr{width:min(560px,100%);height:9px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
 .fsb .fl{height:100%;border-radius:99px;background:var(--v);transition:width .5s}
 .fsb button{font-weight:600;color:var(--v);font-size:14px;white-space:nowrap}
 .fsb.ok{background:#E8F6EE;color:#17603A}.fsb.ok .fl{background:var(--turf)}.fsb.ok .tx b{color:#17603A}
-@media (max-width:760px){.fsb{font-size:13px}.fsb .wrap{gap:6px 10px;padding-top:7px;padding-bottom:8px}.fsb .tr{flex-basis:100%;order:3;height:7px}}
+@media (max-width:760px){.fsb{font-size:13px}.fsb .wrap{gap:5px;padding-top:7px;padding-bottom:8px}.fsb .tr{height:7px}}
 </style>
 <div class="tb"><div class="wrap">
   <a href="tel:+971501490844"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg> <span dir="ltr">050 149 0844</span></a>
@@ -275,7 +276,7 @@ html[dir=rtl] .wab a{padding:12px 14px 12px 34px}
   <div class="cp">© 2026 Vixora Entertainment Trading F.Z.C · <span lang="ar">الأسعار بالدرهم الإماراتي (AED) وغير شاملة الضريبة</span><span lang="en">Prices in AED, excluding VAT</span></div>
 </footer>
 
-<div class="wab" id="wab" hidden><button class="wx" type="button" data-wax aria-label="Close">×</button><a href="https://wa.me/971501490844?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D9%85%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" target="_blank" rel="noopener"><b><span lang="ar">تواصل مع مدير المبيعات</span><span lang="en">Talk to our sales manager</span></b><span id="wabSub"><span class="dot"></span><span lang="ar">نرد عليك خلال أقل من 5 دقائق</span><span lang="en">Replies in under 5 minutes</span></span></a></div>
+<div class="wab" id="wab" hidden><button class="wx" type="button" data-wax aria-label="Close">×</button><a href="https://wa.me/971501490844?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D9%85%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" target="_blank" rel="noopener"><b><span lang="ar">تواصل مع مدير المبيعات</span><span lang="en">Talk to our sales manager</span></b><span id="wabSub"><span class="dot"></span><span lang="ar">متاح الآن، وعادةً يرد خلال 5 دقائق</span><span lang="en">Online now, usually replies within 5 minutes</span></span></a></div>
 <a class="waf" href="https://wa.me/971501490844?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D9%85%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" target="_blank" rel="noopener" aria-label="WhatsApp: تواصل مع مدير المبيعات"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
 
 <style>
@@ -457,7 +458,7 @@ function fsMeter(t){
   const track=`<div class="tr" role="progressbar" aria-valuemin="0" aria-valuemax="${D.free_over}" aria-valuenow="${Math.round(t.sub)}"><div class="fl" style="width:${pc}%"></div></div>`;
   const msg=ok?T('🎉 طلبك مؤهل للتوصيل والتركيب المجاني، وفّرت AED 500','🎉 Your order gets free delivery & installation, you saved AED 500')
              :T(`باقي <b>AED ${fmt(left)}</b> وبتاخذ توصيل وتركيب مجاني (توفّر AED 500)`,`<b>AED ${fmt(left)}</b> more for free delivery & installation (save AED 500)`);
-  if(bar){bar.hidden=!show;bar.classList.toggle('ok',ok);if(show)bar.innerHTML=`<div class="wrap"><span class="tx">${msg}</span>${track}<button type="button" data-opencart>${T('عرض السلة','View cart')}</button></div>`}
+  if(bar){bar.hidden=!show;bar.classList.toggle('ok',ok);if(show)bar.innerHTML=`<div class="wrap"><span class="tx">${msg}<button type="button" data-opencart>${T('عرض السلة','View cart')}</button></span>${track}</div>`}
   if(el){el.hidden=!show;el.classList.toggle('ok',ok);if(show)el.innerHTML=msg+track+(ok?'':`<button type="button" class="kc" data-closecart>${T('كمّل التسوق','Keep shopping')}</button>`)}
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2600)}
@@ -493,7 +494,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
 window.addEventListener('hashchange',route);
 // Fast-reply promise only during sales hours (UAE time); otherwise a plain message.
 const SALES_FROM=10,SALES_TO=18;
-(function(){let h=12;try{h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Dubai'}).format(new Date())}catch(_){}const el=$('#wabSub');if(el&&!(h>=SALES_FROM&&h<SALES_TO)){el.innerHTML='<span class="dot" style="background:#F0A500;box-shadow:0 0 0 3px rgba(240,165,0,.2)"></span><span lang="ar">اترك رسالتك ونرد عليك من 10 صباحاً</span><span lang="en">Leave a message, we reply from 10 am</span>'}})();
+(function(){let h=12;try{h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Dubai'}).format(new Date())}catch(_){}const el=$('#wabSub');if(el&&!(h>=SALES_FROM&&h<SALES_TO)){el.remove()}})();
 setTimeout(()=>{let off=null;try{off=sessionStorage.getItem('vx-wab')}catch(_){}if(off!=='0')$('#wab').hidden=false},3000);
 // Coming back from the payment page with the browser Back button: rebuild the cart so the pay button works again.
 function resetPay(){const b=document.querySelector('#coForm button[type=submit]');if(b&&b.disabled&&PAY_URL&&totals().tot<=PAY_MAX){b.disabled=false;b.textContent=T('ادفع الآن بالبطاقة أو Apple Pay','Pay now by card or Apple Pay')}}
