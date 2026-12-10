@@ -12,13 +12,13 @@
 <link rel="canonical" href="https://www.vixorauae.com/store/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cheerful, trustworthy family shop. IDEA: a sunny playground catalogue. PICTURE: product tiles on soft lilac. COLOUR/TYPE: Vixora violet, sun yellow, turf green; Readex Pro. LAYOUT: Arabic-first shop. */
-:root{--v:#7B3FE4;--vd:#5B25B8;--ink:#24123F;--soft:#5A4B73;--mist:#F4F0FB;--tile:#F1EEF5;--sun:#FFC531;--turf:#2E9E5B;--red:#E2262C;--line:#ECE6F7;--r:16px;--wrap:1280px}
+/* Matches the main Vixora site: violet actions, plum ink, lilac paper; Rubik (EN) + IBM Plex Sans Arabic (AR). Shop logic unchanged. */
+:root{--v:#7B3FE4;--vd:#5F2BC4;--ink:#2A1550;--soft:#5B4A78;--mist:#F3EEFC;--tile:#F4F1F8;--sun:#FFC531;--turf:#2F9E57;--red:#D92D35;--line:#E6DEF5;--r:18px;--wrap:1280px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-padding-top:150px}
-body{font-family:"Readex Pro",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:"Rubik",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
@@ -27,13 +27,16 @@ button{cursor:pointer;background:none;border:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
 html[lang="en"] [lang="ar"]:not(html),html[lang="ar"] [lang="en"]:not(html){display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Rubik",system-ui,sans-serif;line-height:1.75}
 html[lang=ar] .hero h1{line-height:1.3}
 </style>
 </head>
 <body>
 
 <style>
-.tb{background:var(--v);color:#fff;font-size:13.5px}
+.tb{background:var(--ink);color:#E7E0F5;font-size:13.5px}
+.tb a:hover{color:#fff}
+.tb .site{display:inline-flex;gap:16px}
 .tb .wrap{display:flex;align-items:center;gap:18px;min-height:38px;flex-wrap:wrap}
 .tb a{display:inline-flex;align-items:center;gap:6px}
 .tb .mid{margin-inline-start:auto;font-weight:500}
@@ -48,7 +51,7 @@ html[lang=ar] .hero h1{line-height:1.3}
 .ic{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink)}
 .ic:hover{background:var(--mist)}
 .ic svg{width:24px;height:24px}
-.ic .n{position:absolute;top:2px;inset-inline-end:0;min-width:19px;height:19px;border-radius:10px;background:var(--sun);color:var(--ink);font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.ic .n{position:absolute;top:2px;inset-inline-end:0;min-width:19px;height:19px;border-radius:10px;background:var(--v);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
 .cartb{display:inline-flex;align-items:center;gap:8px;background:var(--mist);border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:14.5px}
 html[dir=rtl] .cartb{padding:6px 8px 6px 14px}
 .cartb .ic{width:32px;height:32px}
@@ -60,9 +63,10 @@ html[dir=rtl] .cartb{padding:6px 8px 6px 14px}
 .tools-r{display:flex;align-items:center;gap:6px}
 </style>
 <div class="tb"><div class="wrap">
-  <a href="tel:+971501490844">📞 <span dir="ltr">050 149 0844</span></a>
+  <a href="tel:+971501490844"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg> <span dir="ltr">050 149 0844</span></a>
   <a class="hide-m" href="https://wa.me/971501490844" target="_blank" rel="noopener"><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a>
-  <span class="mid" id="tbOffer" hidden><span lang="ar">عرض نهاية السنة: خصم 10% على كل المنتجات</span><span lang="en">Year-end offer: 10% off everything</span><span class="cd" id="cd1"></span></span>
+  <span class="mid" id="tbOffer" hidden><span lang="ar">عرض نهاية السنة: خصومات حتى 12% على كل المنتجات</span><span lang="en">Year-end offer: up to 12% off everything</span><span class="cd" id="cd1"></span></span>
+  <span class="site hide-m"><a href="/" lang="ar">الموقع الرئيسي</a><a href="/" lang="en">Main site</a></span>
   <button class="lang" id="langBtn" type="button"><span lang="ar">English</span><span lang="en">العربية</span></button>
 </div></div>
 
@@ -80,18 +84,18 @@ html[dir=rtl] .cartb{padding:6px 8px 6px 14px}
 
 <style>
 main{min-height:60vh}
-.hero{background:linear-gradient(120deg,#7B3FE4 0%,#9A62F0 55%,#B488F7 100%);color:#fff;position:relative;overflow:hidden}
+.hero{background:var(--mist);color:var(--ink);position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;min-height:400px;padding-top:28px;padding-bottom:28px}
 .hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.12;font-weight:700;text-wrap:balance}
-.hero p{font-size:17px;opacity:.92;margin-top:12px;max-width:34em}
-.hero .tag{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:14px}
+.hero p{font-size:17px;color:var(--soft);margin-top:12px;max-width:34em}
+.hero .tag{display:inline-block;background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px #F3C3C6;font-weight:700;border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:14px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hero .ccd{margin-top:18px;display:flex;gap:8px}
-.hero .ccd div{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;text-align:center;min-width:64px}
+.hero .ccd div{background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;text-align:center;min-width:64px}
 .hero .ccd b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
-.hero .ccd span{font-size:12px;opacity:.85}
+.hero .ccd span{font-size:12px;color:var(--soft)}
 .collage{position:relative;height:340px}
-.collage .c{position:absolute;background:#fff;border-radius:22px;padding:10px;box-shadow:0 20px 40px rgba(30,8,70,.28)}
+.collage .c{position:absolute;background:#fff;border-radius:22px;padding:10px;box-shadow:0 14px 34px rgba(42,21,80,.12)}
 .collage .c img{width:100%;height:100%;object-fit:contain;border-radius:14px;background:var(--tile)}
 .collage .c1{width:62%;height:68%;top:0;inset-inline-start:0}
 .collage .c2{width:46%;height:52%;bottom:0;inset-inline-end:0}
@@ -99,17 +103,18 @@ main{min-height:60vh}
 .collage .pr{position:absolute;bottom:14px;inset-inline-start:14px;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
 @media (max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0}.collage{height:240px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:999px;padding:11px 22px;font-size:15px;min-height:44px}
-.b-sun{background:var(--sun);color:var(--ink)}
-.b-w{background:#fff;color:var(--v)}
+.b-sun{background:var(--v);color:#fff}.b-sun:hover{background:var(--vd)}
+.b-w{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #CDBFEA}.b-w:hover{box-shadow:inset 0 0 0 1.5px var(--v)}
 .b-v{background:var(--v);color:#fff}.b-v:hover{background:var(--vd)}
-.b-wa{background:#1FA855;color:#fff}
+.b-wa{background:#1FA855;color:#fff}.b-wa:hover{background:#178C46}
 .b-g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #CFC3EC}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-.usp{background:var(--mist)}
+.usp{background:#fff;border-bottom:1px solid var(--line)}
 .usp .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:16px;padding-bottom:16px}
 .usp div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
 .usp b{display:block;color:var(--ink);font-size:15px}
-.usp i{font-style:normal;font-size:24px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.usp i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--mist);color:var(--v);display:grid;place-items:center;flex:none}
+.usp i svg{width:23px;height:23px}
 @media (max-width:860px){.usp .wrap{grid-template-columns:1fr 1fr}}
 .sec{padding:34px 0 6px}
 .sh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
@@ -117,8 +122,9 @@ main{min-height:60vh}
 .sh h2 small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:2px}
 .sh a{color:var(--v);font-weight:600;font-size:14.5px;white-space:nowrap}
 .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.cat{background:var(--tile);border-radius:var(--r);padding:12px 12px 14px;text-align:center;transition:transform .15s}
-.cat:hover{transform:translateY(-3px)}
+.cat{background:var(--tile);border-radius:var(--r);padding:12px 12px 14px;text-align:center;box-shadow:inset 0 0 0 1.5px transparent}
+.cat:hover{box-shadow:inset 0 0 0 1.5px var(--v)}
+.cat:hover b{color:var(--v)}
 .cat img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px}
 .cat b{display:block;font-size:14.5px;font-weight:600;margin-top:8px;line-height:1.3}
 .cat span{font-size:12.5px;color:var(--soft)}
@@ -180,7 +186,9 @@ main{min-height:60vh}
 .qty{display:inline-flex;align-items:center;border:1.5px solid #DCD2F2;border-radius:999px;height:46px}
 .qty button{width:40px;height:100%;font-size:20px;color:var(--v)}
 .qty span{min-width:28px;text-align:center;font-weight:600}
-.pd .pts{margin-top:20px;display:grid;gap:8px;font-size:14.5px;color:var(--soft)}
+.pd .pts{margin-top:20px;display:grid;gap:10px;font-size:14.5px;color:var(--soft)}
+.pd .pts span{display:flex;gap:10px;align-items:center}
+.pd .pts svg{width:20px;height:20px;color:var(--v);flex:none}
 @media (max-width:860px){.pd{grid-template-columns:1fr;gap:18px}}
 </style>
 
@@ -204,7 +212,7 @@ main{min-height:60vh}
 .pol h1{font-size:30px;margin-bottom:14px}
 .pol h2{font-size:19px;margin:20px 0 8px}
 .pol ul{padding-inline-start:22px;display:grid;gap:6px;color:var(--soft)}
-.waf{position:fixed;bottom:20px;inset-inline-start:20px;z-index:45;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.waf{position:fixed;bottom:20px;inset-inline-start:20px;z-index:45;width:58px;height:58px;border-radius:50%;background:#1FA855;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 .waf svg{width:32px;height:32px;fill:#fff}
 </style>
 <footer class="ft">
@@ -227,7 +235,6 @@ main{min-height:60vh}
       <ul>
         <li><a href="#policies"><span lang="ar">الشحن والتركيب</span><span lang="en">Delivery &amp; installation</span></a></li>
         <li><a href="#policies"><span lang="ar">الدفع والتقسيط</span><span lang="en">Payment &amp; instalments</span></a></li>
-        <li><a href="#policies"><span lang="ar">الضمان</span><span lang="en">Warranty</span></a></li>
         <li><a href="#wishlist"><span lang="ar">قائمة المفضلة</span><span lang="en">Wishlist</span></a></li>
         <li><a href="/"><span lang="ar">موقع فيكسورا الرئيسي</span><span lang="en">Vixora main site</span></a></li>
       </ul>
@@ -271,12 +278,18 @@ html[dir="rtl"] .drawer{transform:translateX(-105%)}
 .sum .btn{width:100%}
 .co{display:grid;gap:7px;margin-top:6px}.co input,.co select{border:1.5px solid #DCD2F2;border-radius:10px;padding:9px 12px;font-size:16px;background:#fff;width:100%}.co input:focus,.co select:focus{outline:none;border-color:var(--v)}#coErr{color:var(--red)}
 .sum{max-height:62vh;overflow:auto}
+.fsm{padding:12px 20px 14px;border-bottom:1px solid var(--line);background:var(--mist);font-size:14px}
+.fsm b{color:var(--v)}
+.fsm .tr{height:8px;border-radius:99px;background:#fff;margin-top:8px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.fsm .fl{height:100%;border-radius:99px;background:var(--v);transition:width .4s}
+.fsm.ok{background:#E8F6EE;color:#17603A}.fsm.ok .fl{background:var(--turf)}
 .toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;opacity:0;transition:.25s;z-index:70;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
   <div class="dh"><h2><span lang="ar">سلة المشتريات</span><span lang="en">Your cart</span></h2><button class="x" id="closeCart" aria-label="Close">×</button></div>
+  <div class="fsm" id="fsm" hidden></div>
   <div class="lines" id="lines"></div>
   <div class="sum" id="sum"></div>
 </aside>
@@ -309,7 +322,7 @@ const CATAR={softplay:'ألعاب إسفنجية وأرضيات'};
 function heart(c){const on=wl.includes(c);return `<button class="heart${on?' on':''}" data-wl="${c}" aria-label="Wishlist"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></button>`}
 function card(it){
   const on=offerOn(), inC=cart[it.c];
-  return `<article class="card"><a class="ph" href="#p-${it.c}">${on?`<span class="badge">${T('خصم 10%','-10%')}</span>`:''}<img loading="lazy" src="${src(it.c)}" alt="${esc(nm(it))}"></a>${heart(it.c)}<div class="bd"><a class="nm" href="#p-${it.c}">${esc(nm(it))}</a><div class="meta">${it.c}${it.d?' · '+esc(it.d):''}</div><div class="price"><span class="now">${fmt(price(it))} <small>${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span>`:''}</div><button class="add${inC?' in':''}" data-add="${it.c}">${inC?T('في السلة ✓','In cart ✓'):T('أضف إلى السلة','Add to cart')}</button></div></article>`;
+  return `<article class="card"><a class="ph" href="#p-${it.c}">${on&&it.p?`<span class="badge">${T('خصم '+it.p+'%','-'+it.p+'%')}</span>`:''}<img loading="lazy" src="${src(it.c)}" alt="${esc(nm(it))}"></a>${heart(it.c)}<div class="bd"><a class="nm" href="#p-${it.c}">${esc(nm(it))}</a><div class="meta">${it.c}${it.d?' · '+esc(it.d):''}</div><div class="price"><span class="now">${fmt(price(it))} <small>${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span>`:''}</div><button class="add${inC?' in':''}" data-add="${it.c}">${inC?T('في السلة ✓','In cart ✓'):T('أضف إلى السلة','Add to cart')}</button></div></article>`;
 }
 function nav(cur){
   $('#nav').innerHTML=`<a href="#" class="${!cur?'on':''}">${T('الرئيسية','Home')}</a>`+D.cats.map(c=>`<a href="#c-${c.k}" class="${cur===c.k?'on':''}">${esc(T(c.ar,c.en))}</a>`).join('');
@@ -322,17 +335,17 @@ function countdown(){
 function home(){
   nav('');const on=offerOn(),c=countdown();
   const hero=`<section class="hero"><div class="wrap"><div>
-    ${on?`<span class="tag">${T('عرض نهاية السنة · خصم 10%','Year-end offer · 10% off')}</span>`:''}
+    ${on?`<span class="tag">${T('عرض نهاية السنة: خصومات حتى 12%','Year-end offer: up to 12% off')}</span>`:''}
     <h1>${T('ألعاب تصنع أجمل الذكريات، مع التوصيل والتركيب','Play that makes memories, delivered and installed')}</h1>
     <p>${T('ملاعب، زحاليق، مراجيح، ترامبولين، ألعاب منفوخة وأثاث أطفال لبيتك أو حضانتك أو مشروعك في كل الإمارات.','Playgrounds, slides, swings, trampolines, inflatables and kids furniture for homes, nurseries and projects across the UAE.')}</p>
     ${c?`<div class="ccd" aria-label="countdown"><div><b>${c.d}</b><span>${T('يوم','days')}</span></div><div><b>${c.h}</b><span>${T('ساعة','hrs')}</span></div><div><b>${c.m}</b><span>${T('دقيقة','min')}</span></div></div>`:''}
     <div class="cta"><a class="btn b-sun" href="#deals">${on?T('تسوّق العروض','Shop the offers'):T('تسوّق كل المنتجات','Shop all products')}</a><a class="btn b-w" href="#c-playground">${T('ألعاب الحدائق','Playgrounds')}</a></div>
-  </div><div class="collage"><a class="c c1" href="#p-VX-048"><img src="${src('VX-048')}" alt=""></a><a class="c c2" href="#p-VX-246"><img src="${src('VX-246')}" alt=""></a><a class="c c3" href="#p-VX-239"><img src="${src('VX-239')}" alt="">${on?`<span class="pr">${T('خصم 10%','-10%')}</span>`:''}</a></div></div></section>
+  </div><div class="collage"><a class="c c1" href="#p-VX-048"><img src="${src('VX-048')}" alt=""></a><a class="c c2" href="#p-VX-246"><img src="${src('VX-246')}" alt=""></a><a class="c c3" href="#p-VX-239"><img src="${src('VX-239')}" alt="">${on&&byC('VX-239').p?`<span class="pr">${T('خصم '+byC('VX-239').p+'%','-'+byC('VX-239').p+'%')}</span>`:''}</a></div></div></section>
   <section class="usp"><div class="wrap">
-    <div><i>🚚</i><span><b>${T('توصيل وتركيب','Delivery & installation')}</b>${T('في كل الإمارات','Across the UAE')}</span></div>
-    <div><i>🛡️</i><span><b>${T('ضمان سنة','1-year warranty')}</b>${T('ضد عيوب التصنيع','Against manufacturing defects')}</span></div>
-    <div><i>💳</i><span><b>${T('قسّطها','Pay in instalments')}</b>${T('مع تابي وتمارا','With Tabby & Tamara')}</span></div>
-    <div><i>💬</i><span><b>${T('استشارة مجانية','Free advice')}</b>${T('على الواتساب','On WhatsApp')}</span></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>${T('توصيل وتركيب','Delivery & installation')}</b>${T('في كل الإمارات','Across the UAE')}</span></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M5 11h5"/></svg></i><span><b>${T('توصيل مجاني','Free delivery')}</b>${T('للطلبات من 3,500 د.إ','On orders from AED 3,500')}</span></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></i><span><b>${T('قسّطها مع تابي وتمارا','Tabby & Tamara instalments')}</b>${T('برابط نرسله على الواتساب','Via a link we send on WhatsApp')}</span></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></i><span><b>${T('استشارة مجانية','Free advice')}</b>${T('على الواتساب','On WhatsApp')}</span></div>
   </div></section>`;
   const cats=`<section class="sec"><div class="wrap"><div class="sh"><h2>${T('تسوّق حسب القسم','Shop by category')}</h2></div><div class="cats">`+D.cats.map(c=>{const n=D.items.filter(i=>i.k===c.k&&!i.x).length;return `<a class="cat" href="#c-${c.k}"><img loading="lazy" src="${src(CATIMG[c.k])}" alt=""><b>${esc(T(CATAR[c.k]||c.ar,c.en))}</b><span>${n} ${T('منتج','items')}</span></a>`}).join('')+`</div></div></section>`;
   const best=D.items.filter(i=>!i.x).slice().sort((a,b)=>(b.r-b.o)-(a.r-a.o)).slice(0,10);
@@ -364,22 +377,22 @@ function product(c){
   const rel=D.items.filter(i=>i.k===it.k&&i.c!==c&&!i.x).slice(0,10);
   const msg=encodeURIComponent(`Hello Vixora, I'm interested in ${it.c} – ${it.ne}`);
   return `<div class="wrap"><div class="crumbs"><a href="#">${T('الرئيسية','Home')}</a> / <a href="#c-${it.k}">${esc(cname(it.k))}</a> / ${it.c}</div>
-  <div class="pd"><div class="big">${on?`<span class="badge" style="font-size:14px">${T('خصم 10%','-10%')}</span>`:''}<img src="${src(c)}" alt="${esc(nm(it))}">${heart(c)}</div>
+  <div class="pd"><div class="big">${on&&it.p?`<span class="badge" style="font-size:14px">${T('خصم '+it.p+'%','-'+it.p+'%')}</span>`:''}<img src="${src(c)}" alt="${esc(nm(it))}">${heart(c)}</div>
   <div><h1>${esc(nm(it))}</h1><div class="code">${T('كود المنتج','Product code')}: <b>${it.c}</b></div>
   <div class="pp"><span class="now">${fmt(p)} <small style="font-size:16px">${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span><span class="sv">${T('وفّر','Save')} ${fmt(it.r-it.o)} ${cur()}</span>`:''}</div>
-  <div class="vat">${T('السعر غير شامل ضريبة القيمة المضافة 5% والتوصيل والتركيب (500 د.إ للطلب)','Excludes 5% VAT and delivery & installation (500 AED per order)')}</div>
-  <div class="inst">${T('قسّطها مع','Split it with')} <b>tabby</b> ${T('أو','or')} <b>tamara</b> ${T('حسب موافقتهم','(subject to approval)')}</div>
+  <div class="vat">${T('السعر غير شامل ضريبة القيمة المضافة 5%. التوصيل والتركيب 500 د.إ للطلب، ومجاناً للطلبات من 3,500 د.إ','Excludes 5% VAT. Delivery & installation 500 AED per order, free on orders from AED 3,500')}</div>
+  <div class="inst">${T('قسّطها مع','Split it with')} <b>tabby</b> ${T('أو','or')} <b>tamara</b> ${T('حسب موافقتهم، برابط نرسله لك على الواتساب','(subject to approval), via a link we send on WhatsApp')}</div>
   <dl><dt>${T('القسم','Category')}</dt><dd><a href="#c-${it.k}" style="color:var(--v)">${esc(cname(it.k))}</a></dd>${it.d?`<dt>${T('المقاس','Size')}</dt><dd dir="ltr" style="text-align:start">${esc(it.d)}</dd>`:''}<dt>${T('الاسم بالإنجليزي','English name')}</dt><dd>${esc(it.ne)}</dd></dl>
   <div class="acts"><div class="qty"><button data-pq="-1" aria-label="-">−</button><span id="pq">1</span><button data-pq="1" aria-label="+">+</button></div><button class="btn b-v" data-padd="${c}" style="flex:1;min-width:170px">${inC?T('أضف المزيد للسلة','Add more to cart'):T('أضف إلى السلة','Add to cart')}</button><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${msg}">${T('اسأل على الواتساب','Ask on WhatsApp')}</a></div>
-  <div class="pts"><span>🚚 ${T('توصيل وتركيب في كل الإمارات','Delivery & installation across the UAE')}</span><span>🛡️ ${T('ضمان سنة ضد عيوب التصنيع','1-year warranty against manufacturing defects')}</span><span>📦 ${T('حسب التوفر، ونأكد موعد التوصيل عند تأكيد الطلب','Subject to availability; delivery date confirmed with your order')}</span></div></div></div>
+  <div class="pts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>${T('توصيل وتركيب في كل الإمارات','Delivery & installation across the UAE')}</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M5 11h5"/></svg>${T('توصيل مجاني للطلبات من 3,500 د.إ','Free delivery on orders from AED 3,500')}</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>${T('حسب التوفر، ونأكد موعد التوصيل عند تأكيد الطلب','Subject to availability; delivery date confirmed with your order')}</span></div></div></div>
   ${rel.length?`<section class="sec"><div class="sh"><h2>${T('منتجات مشابهة','Similar products')}</h2><a href="#c-${it.k}">${T('عرض الكل','View all')}</a></div><div class="rail">${rel.map(card).join('')}</div></section>`:''}</div>`;
 }
 function policies(){
   nav('');return `<div class="wrap pol"><h1>${T('الشروط والسياسات','Terms & policies')}</h1>
   <h2>${T('الأسعار','Prices')}</h2><ul><li>${T('الأسعار بالدرهم الإماراتي وغير شاملة ضريبة القيمة المضافة 5%.','Prices are in AED and exclude 5% VAT.')}</li><li>${T('الصور للتوضيح، والأسعار قابلة للتغيير دون إشعار مسبق.','Images are for illustration. Prices may change without prior notice.')}</li></ul>
-  <h2>${T('التوصيل والتركيب','Delivery & installation')}</h2><ul><li>${T('التوصيل والتركيب 500 درهم لكل طلب.','Delivery & installation: 500 AED per order.')}</li><li>${T('جميع القطع حسب التوفر، ويُحدد موعد التوصيل عند تأكيد الطلب.','All items subject to availability. Delivery time is set on order confirmation.')}</li></ul>
-  <h2>${T('الدفع','Payment')}</h2><ul><li>${T('الدفع 100% مقدماً عند تأكيد الطلب.','100% advance payment on order confirmation.')}</li><li>${T('التقسيط متاح عبر تابي وتمارا حسب موافقتهم.','Instalments available with Tabby and Tamara, subject to approval.')}</li></ul>
-  <h2>${T('الضمان','Warranty')}</h2><ul><li>${T('ضمان سنة ضد عيوب التصنيع من تاريخ التسليم.','1-year warranty against manufacturing defects from delivery date.')}</li><li>${T('لا يشمل: سوء الاستخدام، التخريب، التعامل أو التركيب الخاطئ من الغير، التعديلات غير المصرح بها، والاستهلاك الطبيعي.','Not covered: misuse, vandalism, improper handling or installation by others, unauthorised modifications, normal wear and tear.')}</li></ul></div>`;
+  <h2>${T('التوصيل والتركيب','Delivery & installation')}</h2><ul><li>${T('التوصيل والتركيب 500 درهم لكل طلب، ومجاناً للطلبات من 3,500 درهم (قبل الضريبة).','Delivery & installation: 500 AED per order, free on orders from AED 3,500 (before VAT).')}</li><li>${T('جميع القطع حسب التوفر، ويُحدد موعد التوصيل عند تأكيد الطلب.','All items subject to availability. Delivery time is set on order confirmation.')}</li></ul>
+  <h2>${T('الدفع','Payment')}</h2><ul><li>${T('الدفع 100% مقدماً عند تأكيد الطلب.','100% advance payment on order confirmation.')}</li><li>${T('التقسيط متاح عبر تابي وتمارا حسب موافقتهم، برابط نرسله لك على الواتساب.','Instalments available with Tabby and Tamara, subject to approval, via a link we send you on WhatsApp.')}</li></ul>
+</div>`;
 }
 function paidView(id){
   const L=st.get('vx-last',null);
@@ -402,18 +415,21 @@ function route(){
   $('#main').innerHTML=out;if(LIST.length||$('#grid')){if($('#sort'))$('#sort').value=st.get('vx-sort','f');drawGrid()}
   window.scrollTo(0,0);tick();
 }
-function totals(){let sub=0,n=0;for(const c in cart){const it=byC(c);if(it){sub+=price(it)*cart[c];n+=cart[c]}}const del=Object.keys(cart).some(c=>c!=='VX-TEST')?D.delivery:0,vat=(sub+del)*D.vat;return{sub,del,vat,tot:sub+del+vat,n}}
+function totals(){let sub=0,n=0;for(const c in cart){const it=byC(c);if(it){sub+=price(it)*cart[c];n+=cart[c]}}const del=n&&!(D.free_over&&sub>=D.free_over)?D.delivery:0,vat=(sub+del)*D.vat;return{sub,del,vat,tot:sub+del+vat,n}}
 function renderCart(){
   if(!D)return;const t=totals(),c2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  fsMeter(t);
   $('#cartN').textContent=t.n;$('#cartT').textContent=fmt(t.sub)+' '+cur();$('#wlN').textContent=wl.length;
   if(!t.n){$('#lines').innerHTML=`<p class="empty">${T('السلة فارغة','Your cart is empty')}</p>`;$('#sum').innerHTML='';return}
   $('#lines').innerHTML=Object.keys(cart).map(c=>{const it=byC(c);if(!it)return'';return `<div class="ln"><img src="${src(c)}" alt=""><div><div class="t">${esc(nm(it))}</div><div class="s">${c}</div><div class="qty"><button data-q="${c}" data-d="-1" aria-label="-">−</button><span>${cart[c]}</span><button data-q="${c}" data-d="1" aria-label="+">+</button></div></div><div><div class="p">${fmt(price(it)*cart[c])} ${cur()}</div><button class="rm" data-rm="${c}">${T('حذف','Remove')}</button></div></div>`}).join('');
   const msg=T('مرحباً فيكسورا، أرغب بطلب:','Hello Vixora, I would like to order:')+'\n'+Object.keys(cart).map(c=>{const it=byC(c);return `- ${c} ${it.ne} x${cart[c]} = ${fmt(price(it)*cart[c])} AED`}).join('\n')+`\nSubtotal: ${fmt(t.sub)} AED\nDelivery & installation: ${fmt(t.del)} AED\nVAT 5%: ${t.vat.toFixed(2)} AED\nTotal: ${t.tot.toFixed(2)} AED`;
-  $('#sum').innerHTML=`<div class="r"><span>${T('المجموع','Subtotal')}</span><span>${fmt(t.sub)} ${cur()}</span></div><div class="r"><span>${T('التوصيل والتركيب','Delivery & installation')}</span><span>${fmt(t.del)} ${cur()}</span></div><div class="r"><span>${T('ضريبة القيمة المضافة 5%','VAT 5%')}</span><span>${c2(t.vat)} ${cur()}</span></div><div class="r tot"><span>${T('الإجمالي','Total')}</span><span>${c2(t.tot)} ${cur()}</span></div><form id="coForm" class="co"><b>${T('معلومات التوصيل','Delivery details')}</b><input name="name" required autocomplete="name" placeholder="${T('الاسم الكامل','Full name')}" value="${esc(CU.name||'')}"><input name="phone" required type="tel" autocomplete="tel" placeholder="${T('رقم الموبايل','Mobile number')}" value="${esc(CU.phone||'')}"><select name="emirate" required>${EM.map(e=>`<option ${CU.emirate===e[1]?'selected':''} value="${e[1]}">${T(e[0],e[1])}</option>`).join('')}</select><input name="address" required autocomplete="street-address" placeholder="${T('العنوان (المنطقة، الشارع، رقم الفيلا)','Address (area, street, villa no.)')}" value="${esc(CU.address||'')}"><input name="email" type="email" autocomplete="email" placeholder="${T('الإيميل (اختياري)','Email (optional)')}" value="${esc(CU.email||'')}">${t.tot>PAY_MAX?`<p class="note" style="color:var(--red)">${T('الطلبات فوق '+fmt(PAY_MAX)+' د.إ بنأكدها ونبعتلك رابط الدفع على الواتساب.','Orders above AED '+fmt(PAY_MAX)+' are confirmed on WhatsApp, where we send you the payment link.')}</p>`:''}<button class="btn b-v" type="submit" ${PAY_URL&&t.tot<=PAY_MAX?'':'disabled'}>${PAY_URL?T('ادفع الآن بالبطاقة أو Apple Pay','Pay now by card or Apple Pay'):T('الدفع أونلاين (قريباً)','Pay online (coming soon)')}</button><p class="note" id="coErr"></p><p class="note">${T('دفع آمن عبر Ziina: Visa وMastercard وAmex وApple Pay وGoogle Pay.','Secure payment by Ziina: Visa, Mastercard, Amex, Apple Pay, Google Pay.')}</p></form><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">${T('أرسل الطلب عبر واتساب','Send order on WhatsApp')}</a><p class="note">${T('سيتواصل معك فريقنا لتأكيد التوفر وموعد التوصيل.','Our team will contact you to confirm availability and delivery date.')}</p>`;
+  $('#sum').innerHTML=`<div class="r"><span>${T('المجموع','Subtotal')}</span><span>${fmt(t.sub)} ${cur()}</span></div><div class="r"><span>${T('التوصيل والتركيب','Delivery & installation')}</span><span>${t.del?fmt(t.del)+' '+cur():`<b style="color:var(--turf)">${T('مجاناً','Free')}</b>`}</span></div><div class="r"><span>${T('ضريبة القيمة المضافة 5%','VAT 5%')}</span><span>${c2(t.vat)} ${cur()}</span></div><div class="r tot"><span>${T('الإجمالي','Total')}</span><span>${c2(t.tot)} ${cur()}</span></div><form id="coForm" class="co"><b>${T('معلومات التوصيل','Delivery details')}</b><input name="name" required autocomplete="name" placeholder="${T('الاسم الكامل','Full name')}" value="${esc(CU.name||'')}"><input name="phone" required type="tel" autocomplete="tel" placeholder="${T('رقم الموبايل','Mobile number')}" value="${esc(CU.phone||'')}"><select name="emirate" required>${EM.map(e=>`<option ${CU.emirate===e[1]?'selected':''} value="${e[1]}">${T(e[0],e[1])}</option>`).join('')}</select><input name="address" required autocomplete="street-address" placeholder="${T('العنوان (المنطقة، الشارع، رقم الفيلا)','Address (area, street, villa no.)')}" value="${esc(CU.address||'')}"><input name="email" type="email" autocomplete="email" placeholder="${T('الإيميل (اختياري)','Email (optional)')}" value="${esc(CU.email||'')}">${t.tot>PAY_MAX?`<p class="note" style="color:var(--red)">${T('الطلبات فوق '+fmt(PAY_MAX)+' د.إ بنأكدها ونبعتلك رابط الدفع على الواتساب.','Orders above AED '+fmt(PAY_MAX)+' are confirmed on WhatsApp, where we send you the payment link.')}</p>`:''}<button class="btn b-v" type="submit" ${PAY_URL&&t.tot<=PAY_MAX?'':'disabled'}>${PAY_URL?T('ادفع الآن بالبطاقة أو Apple Pay','Pay now by card or Apple Pay'):T('الدفع أونلاين (قريباً)','Pay online (coming soon)')}</button><p class="note" id="coErr"></p><p class="note">${T('دفع آمن عبر Ziina: Visa وMastercard وAmex وApple Pay وGoogle Pay.','Secure payment by Ziina: Visa, Mastercard, Amex, Apple Pay, Google Pay.')}</p></form><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">${T('أرسل الطلب عبر واتساب','Send order on WhatsApp')}</a><p class="note">${T('سيتواصل معك فريقنا لتأكيد التوفر وموعد التوصيل.','Our team will contact you to confirm availability and delivery date.')}</p>`;
 }
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1700)}
+function fsLeft(t){return D.free_over?Math.max(0,D.free_over-t.sub):0}
+function fsMeter(t){const el=$('#fsm');if(!el)return;if(!t.n||!D.free_over){el.hidden=true;return}el.hidden=false;const left=fsLeft(t),pc=Math.min(100,t.sub/D.free_over*100);el.classList.toggle('ok',!left);el.innerHTML=(left?T(`أضف <b>${fmt(left)} د.إ</b> لطلبك واحصل على توصيل وتركيب مجاني`,`Add <b>AED ${fmt(left)}</b> more for free delivery & installation`):T('🎉 طلبك مؤهل للتوصيل والتركيب المجاني','🎉 Your order gets free delivery & installation'))+`<div class="tr" role="progressbar" aria-valuemin="0" aria-valuemax="${D.free_over}" aria-valuenow="${Math.round(t.sub)}"><div class="fl" style="width:${pc}%"></div></div>`}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2600)}
 function openCart(o){$('#drawer').classList.toggle('open',o);$('#ov').classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o)}
-function addC(c,n){cart[c]=(cart[c]||0)+n;st.set('vx-cart',cart);renderCart();document.querySelectorAll(`[data-add="${c}"]`).forEach(b=>{b.classList.add('in');b.textContent=T('في السلة ✓','In cart ✓')});toast(T('أُضيف إلى السلة: ','Added to cart: ')+c)}
+function addC(c,n){cart[c]=(cart[c]||0)+n;st.set('vx-cart',cart);renderCart();document.querySelectorAll(`[data-add="${c}"]`).forEach(b=>{b.classList.add('in');b.textContent=T('في السلة ✓','In cart ✓')});const tt=totals(),lf=fsLeft(tt);toast(T('أُضيف إلى السلة: ','Added to cart: ')+c+(D.free_over?(lf?T(` · باقي ${fmt(lf)} د.إ للتوصيل المجاني`,` · AED ${fmt(lf)} to free delivery`):T(' · التوصيل مجاني 🎉',' · Free delivery 🎉')):''))}
 function tick(){const c=countdown(),b=$('#tbOffer');if(!b)return;b.hidden=!c;if(c)$('#cd1').textContent=T(`${c.d} يوم ${c.h} ساعة ${c.m} دقيقة`,`${c.d}d ${c.h}h ${c.m}m`)}
 function setLang(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('vx-lang',l)}catch(e){}$('#q').placeholder=T('ابحث عن لعبة أو كود، مثلاً زحليقة أو VX-001','Search toys or codes, e.g. slide or VX-001');route();renderCart()}
 
