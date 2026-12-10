@@ -66,13 +66,15 @@ html[dir=rtl] .cartb{padding:6px 8px 6px 14px}
 .hlang svg{width:18px;height:18px}
 .fsb{background:var(--mist);border-top:1px solid var(--line);font-size:14px}
 .fsb .wrap{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:9px;padding-bottom:11px;text-align:center}
+.fsb .tx,.fsm{font-family:"Rubik",system-ui,sans-serif;font-weight:600;font-size:16px;letter-spacing:0}
+.fsb .tx b,.fsm b{font-weight:700}
 .fsb .tx b{color:var(--v)}
 .fsb .tx button{margin-inline-start:10px;text-decoration:underline;text-underline-offset:3px}
 .fsb .tr{width:min(560px,100%);height:9px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
 .fsb .fl{height:100%;border-radius:99px;background:var(--v);transition:width .5s}
 .fsb button{font-weight:600;color:var(--v);font-size:14px;white-space:nowrap}
 .fsb.ok{background:#E8F6EE;color:#17603A}.fsb.ok .fl{background:var(--turf)}.fsb.ok .tx b{color:#17603A}
-@media (max-width:760px){.fsb{font-size:13px}.fsb .wrap{gap:5px;padding-top:7px;padding-bottom:8px}.fsb .tr{height:7px}}
+@media (max-width:760px){.fsb{font-size:13px}.fsb .tx{font-size:14.5px}.fsb .wrap{gap:5px;padding-top:7px;padding-bottom:8px}.fsb .tr{height:7px}}
 </style>
 <div class="tb"><div class="wrap">
   <a href="tel:+971501490844"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg> <span dir="ltr">050 149 0844</span></a>
@@ -456,8 +458,8 @@ function fsMeter(t){
   const bar=$('#fsb'),el=$('#fsm');if(!D.free_over)return;
   const show=t.n>0,left=fsLeft(t),pc=Math.min(100,t.sub/D.free_over*100),ok=!left;
   const track=`<div class="tr" role="progressbar" aria-valuemin="0" aria-valuemax="${D.free_over}" aria-valuenow="${Math.round(t.sub)}"><div class="fl" style="width:${pc}%"></div></div>`;
-  const msg=ok?T('🎉 طلبك مؤهل للتوصيل والتركيب المجاني، وفّرت AED 500','🎉 Your order gets free delivery & installation, you saved AED 500')
-             :T(`باقي <b>AED ${fmt(left)}</b> وبتاخذ توصيل وتركيب مجاني (توفّر AED 500)`,`<b>AED ${fmt(left)}</b> more for free delivery & installation (save AED 500)`);
+  const msg=ok?T('🎉 طلبك مؤهل للتوصيل والتركيب المجاني، ووفّرت أكثر من AED 450','🎉 Your order gets free delivery & installation, you saved over AED 450')
+             :T(`باقي <b>AED ${fmt(left)}</b> وبتاخذ توصيل وتركيب مجاني (توفّر أكثر من AED 450)`,`<b>AED ${fmt(left)}</b> more for free delivery & installation (save over AED 450)`);
   if(bar){bar.hidden=!show;bar.classList.toggle('ok',ok);if(show)bar.innerHTML=`<div class="wrap"><span class="tx">${msg}<button type="button" data-opencart>${T('عرض السلة','View cart')}</button></span>${track}</div>`}
   if(el){el.hidden=!show;el.classList.toggle('ok',ok);if(show)el.innerHTML=msg+track+(ok?'':`<button type="button" class="kc" data-closecart>${T('كمّل التسوق','Keep shopping')}</button>`)}
 }
