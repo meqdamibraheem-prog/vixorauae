@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.vixorauae.com/sitemap.xml

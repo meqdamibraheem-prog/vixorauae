@@ -1,0 +1,19 @@
+name: Rebuild SEO pages
+on:
+  push:
+    paths: ['store/products.json', 'tools/build_seo.py']
+  schedule:
+    - cron: '5 20 * * *'   # daily 00:05 UAE, so ended offers drop off
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_seo.py
+      - run: |
+          git config user.name "vixora-bot"; git config user.email "bot@vixorauae.com"
+          git add -A store/p store/feed.xml sitemap.xml robots.txt
+          git diff --cached --quiet || (git commit -m "Auto: rebuild SEO pages" && git push)

@@ -34,7 +34,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] .cat b{font-family:"Baloo Bhaija
 html[lang=ar] .hero h1{font-weight:800;line-height:1.25}
 html[lang=ar] .sh h2 small{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:500}
 /* small text: a little heavier and darker so it reads on phones */
-html[lang=ar] .card .meta,html[lang=ar] .pd .vat,html[lang=ar] .pd .code,html[lang=ar] .pd .pts,html[lang=ar] .usp div,html[lang=ar] .cat span,html[lang=ar] .crumbs,html[lang=ar] .bar,html[lang=ar] .sum .note,html[lang=ar] .ln .s,html[lang=ar] .pd dt,html[lang=ar] .hero p,html[lang=ar] .wab .wt>span{font-weight:500}
+html[lang=ar] .card .meta,html[lang=ar] .pd .vat,html[lang=ar] .pd .code,html[lang=ar] .pd .pts,html[lang=ar] .usp div,html[lang=ar] .cat span,html[lang=ar] .crumbs,html[lang=ar] .bar,html[lang=ar] .sum .note,html[lang=ar] .ln .s,html[lang=ar] .pd dt,html[lang=ar] .hero p,html[lang=ar] .wab .wt>span{font-weight:500}.proj{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,24%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}.proj img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);scroll-snap-align:start}@media(max-width:700px){.proj{grid-auto-columns:62%}}
 </style>
 </head>
 <body>
@@ -398,7 +398,8 @@ function home(){
   const deals=`<section class="sec"><div class="wrap"><div class="sh"><h2>${on?T('أقوى عروض نهاية السنة','Top year-end deals'):T('منتجات مميزة','Featured products')}<small>${on?T('أكبر توفير بالدرهم (AED)','Biggest savings in AED'):''}</small></h2><a href="#deals">${T('عرض الكل','View all')}</a></div><div class="rail">${best.map(card).join('')}</div></div></section>`;
   const rows=D.cats.map(c=>{const its=D.items.filter(i=>i.k===c.k&&!i.x).slice(0,10);return `<section class="sec"><div class="wrap"><div class="sh"><h2>${esc(T(c.ar,c.en))}</h2><a href="#c-${c.k}">${T('عرض الكل','View all')} (${D.items.filter(i=>i.k===c.k&&!i.x).length})</a></div><div class="rail">${its.map(card).join('')}</div></div></section>`}).join('');
   const custom=`<section class="sec"><div class="wrap"><div class="bar" style="padding:20px 22px;justify-content:space-between"><span style="flex:1 1 380px"><b style="font-size:17px">${T('مشاريع حسب الطلب','Custom projects')}</b><br>${T('ألعاب خشبية، أرضيات مطاطية EPDM من 235 AED/م²، مظلات من 225 AED/م²، ألعاب إسفنجية وملاعب رياضية حسب مساحتك.','Custom wooden play, EPDM flooring from 235 AED/m², shades from 225 AED/m², soft play and sports courts made to your space.')}</span><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello Vixora, I would like a quotation for a custom project.')}">${T('اطلب عرض سعر','Request a quote')}</a></div></div></section>`;
-  return hero+cats+deals+custom+rows;
+  const proj=`<section class="sec"><div class="wrap"><div class="sh"><h2>${T('من مشاريعنا المنفّذة','From our installed projects')}<small>${T('صور حقيقية من مواقع ركّبنا فيها','Real photos from sites we installed')}</small></h2><a href="/#projects">${T('المزيد','More')}</a></div><div class="proj">`+[1,2,3,4,5,6,7,8,9,10,11].map(n=>`<img loading="lazy" src="/project-playground-${String(n).padStart(2,'0')}.jpg" alt="${T('مشروع ملعب من تركيب فيكسورا','Playground installed by Vixora')}">`).join('')+`</div></div></section>`;
+  return hero+cats+deals+proj+custom+rows;
 }
 function listing(title,items,crumb,key){
   const sort=st.get('vx-sort','f'),min=+($('#fmin')?.value||0),max=+($('#fmax')?.value||0);
