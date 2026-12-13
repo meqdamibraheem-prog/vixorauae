@@ -432,7 +432,7 @@ function product(c){
   <div class="pd"><div class="big">${on&&it.p?`<span class="badge" style="font-size:14px">${T('خصم '+it.p+'%','-'+it.p+'%')}</span>`:''}<img src="${src(c)}" alt="${esc(nm(it))}">${heart(c)}</div>
   <div><h1>${esc(nm(it))}</h1><div class="code">${T('كود المنتج','Product code')}: <b>${it.c}</b></div>
   <div class="pp"><span class="now">${fmt(p)}<sup>00</sup> <small style="font-size:16px">${cur()}</small></span>${on?`<span class="was">${fmt(it.r)}</span><span class="sv">${T('وفّر','Save')} ${fmt(it.r-it.o)} ${cur()}</span>`:''}</div>
-  <div class="vat">${T('السعر غير شامل ضريبة القيمة المضافة 5%. التوصيل والتركيب AED 500 للطلب، ومجاناً للطلبات من AED 3,500','Excludes 5% VAT. Delivery & installation 500 AED per order, free on orders from AED 3,500')}</div>
+  <div class="vat">${T('السعر غير شامل ضريبة القيمة المضافة 5%. التوصيل والتركيب AED 450 للطلب، ومجاناً للطلبات من AED 3,500','Excludes 5% VAT. Delivery & installation 450 AED per order, free on orders from AED 3,500')}</div>
   ${TABBY()?'<div id="tbPromo" class="tbw"></div>':`<div class="inst">${T('قسّطها مع','Split it with')} <b>tabby</b> ${T('أو','or')} <b>tamara</b> ${T('حسب موافقتهم، برابط نرسله لك على الواتساب','(subject to approval), via a link we send on WhatsApp')}</div>`}
   <dl><dt>${T('القسم','Category')}</dt><dd><a href="#c-${it.k}" style="color:var(--v)">${esc(cname(it.k))}</a></dd>${it.d?`<dt>${T('المقاس','Size')}</dt><dd dir="ltr" style="text-align:start">${esc(it.d)}</dd>`:''}<dt>${T('الاسم بالإنجليزي','English name')}</dt><dd>${esc(it.ne)}</dd></dl>
   <div class="acts"><div class="qty"><button data-pq="-1" aria-label="-">−</button><span id="pq">1</span><button data-pq="1" aria-label="+">+</button></div><button class="btn b-v" data-padd="${c}" style="flex:1;min-width:170px">${inC?T('أضف المزيد للسلة','Add more to cart'):T('أضف إلى السلة','Add to cart')}</button><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${msg}">${T('اسأل على الواتساب','Ask on WhatsApp')}</a></div>
@@ -442,7 +442,7 @@ function product(c){
 function policies(){
   nav('');return `<div class="wrap pol"><h1>${T('الشروط والسياسات','Terms & policies')}</h1>
   <h2>${T('الأسعار','Prices')}</h2><ul><li>${T('الأسعار بالدرهم الإماراتي (AED) وغير شاملة ضريبة القيمة المضافة 5%.','Prices are in AED and exclude 5% VAT.')}</li><li>${T('الصور للتوضيح، والأسعار قابلة للتغيير دون إشعار مسبق.','Images are for illustration. Prices may change without prior notice.')}</li></ul>
-  <h2>${T('التوصيل والتركيب','Delivery & installation')}</h2><ul><li>${T('التوصيل والتركيب AED 500 لكل طلب، ومجاناً للطلبات من AED 3,500 (قبل الضريبة).','Delivery & installation: 500 AED per order, free on orders from AED 3,500 (before VAT).')}</li><li>${T('جميع القطع حسب التوفر، ويُحدد موعد التوصيل عند تأكيد الطلب.','All items subject to availability. Delivery time is set on order confirmation.')}</li></ul>
+  <h2>${T('التوصيل والتركيب','Delivery & installation')}</h2><ul><li>${T('التوصيل والتركيب AED 450 لكل طلب، ومجاناً للطلبات من AED 3,500 (قبل الضريبة).','Delivery & installation: 450 AED per order, free on orders from AED 3,500 (before VAT).')}</li><li>${T('جميع القطع حسب التوفر، ويُحدد موعد التوصيل عند تأكيد الطلب.','All items subject to availability. Delivery time is set on order confirmation.')}</li></ul>
   <h2>${T('الإرجاع والاستبدال','Returns & exchanges')}</h2><ul><li>${T('لا نقبل إرجاع المنتجات بعد تأكيد الطلب.','We do not accept returns once an order is confirmed.')}</li><li>${T('أي قطعة تصل تالفة أو فيها عيب مصنعي نستبدلها مجاناً. بلّغنا خلال 48 ساعة من الاستلام على الواتساب مع صور.','Any item delivered damaged or with a manufacturing defect is replaced free. Report it within 48 hours of delivery on WhatsApp with photos.')}</li></ul>
   <h2>${T('الدفع','Payment')}</h2><ul><li>${T('الدفع 100% مقدماً عند تأكيد الطلب.','100% advance payment on order confirmation.')}</li><li>${T('التقسيط متاح عبر تابي وتمارا حسب موافقتهم، برابط نرسله لك على الواتساب.','Instalments available with Tabby and Tamara, subject to approval, via a link we send you on WhatsApp.')}</li></ul>
 </div>`;
@@ -492,8 +492,8 @@ function fsMeter(t){
   const bar=$('#fsb'),el=$('#fsm');if(!D.free_over)return;
   const show=t.n>0,left=fsLeft(t),pc=Math.min(100,t.sub/D.free_over*100),ok=!left;
   const track=`<div class="tr" role="progressbar" aria-valuemin="0" aria-valuemax="${D.free_over}" aria-valuenow="${Math.round(t.sub)}"><div class="fl" style="width:${pc}%"></div></div>`;
-  const msg=ok?T('🎉 طلبك مؤهل للتوصيل والتركيب المجاني، ووفّرت أكثر من AED 450','🎉 Your order gets free delivery & installation, you saved over AED 450')
-             :T(`باقي <b>AED ${fmt(left)}</b> وبتاخذ توصيل وتركيب مجاني (توفّر أكثر من AED 450)`,`<b>AED ${fmt(left)}</b> more for free delivery & installation (save over AED 450)`);
+  const msg=ok?T('🎉 طلبك مؤهل للتوصيل والتركيب المجاني، ووفّرت AED 450','🎉 Your order gets free delivery & installation, you saved AED 450')
+             :T(`باقي <b>AED ${fmt(left)}</b> وبتاخذ توصيل وتركيب مجاني (توفّر AED 450)`,`<b>AED ${fmt(left)}</b> more for free delivery & installation (save AED 450)`);
   if(bar){bar.hidden=!show;bar.classList.toggle('ok',ok);if(show)bar.innerHTML=`<div class="wrap"><span class="tx">${msg}<button type="button" data-opencart>${T('عرض السلة','View cart')}</button></span>${track}</div>`}
   if(el){el.hidden=!show;el.classList.toggle('ok',ok);if(show)el.innerHTML=msg+track+(ok?'':`<button type="button" class="kc" data-closecart>${T('كمّل التسوق','Keep shopping')}</button>`)}
 }
