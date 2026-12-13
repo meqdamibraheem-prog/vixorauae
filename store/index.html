@@ -339,7 +339,7 @@ html[dir="rtl"] .drawer{transform:translateX(-105%)}
 
 <script>
 {
-const IMGBASE='/store/img/', WA='971501471644', WA_CUSTOM=WA /* custom projects: Ahmed's number goes here */, PAY_URL='https://vixora-pay.meqdam-ibraheem.workers.dev', PAY_MAX=Infinity, TABBY_PK='', TABBY_MC='';
+const IMGBASE='/store/img/', WA='971501471644', WA_CUSTOM='971501490844' /* custom projects: Ahmed */, PAY_URL='https://vixora-pay.meqdam-ibraheem.workers.dev', PAY_MAX=Infinity, TABBY_PK='', TABBY_MC='';
 const TABBY=()=>!!(TABBY_PK&&TABBY_MC);
 const trk=(t,c)=>{try{const k='vxt-'+t+'-'+(c||'');if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');navigator.sendBeacon(PAY_URL+'/e',JSON.stringify({t,c:c||''}))}catch(_){}};
 const payLabel=m=>m==='tabby'?T('قسّطها مع تابي','Continue with Tabby'):T('ادفع الآن بالبطاقة أو Apple Pay','Pay now by card or Apple Pay');
