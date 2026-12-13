@@ -341,6 +341,7 @@ html[dir="rtl"] .drawer{transform:translateX(-105%)}
 {
 const IMGBASE='/store/img/', WA='971501471644', PAY_URL='https://vixora-pay.meqdam-ibraheem.workers.dev', PAY_MAX=Infinity, TABBY_PK='', TABBY_MC='';
 const TABBY=()=>!!(TABBY_PK&&TABBY_MC);
+const trk=(t,c)=>{try{const k='vxt-'+t+'-'+(c||'');if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');navigator.sendBeacon(PAY_URL+'/e',JSON.stringify({t,c:c||''}))}catch(_){}};
 const payLabel=m=>m==='tabby'?T('قسّطها مع تابي','Continue with Tabby'):T('ادفع الآن بالبطاقة أو Apple Pay','Pay now by card or Apple Pay');
 function loadJS(u){return new Promise(r=>{if(document.querySelector(`script[src="${u}"]`)){r();return}const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=r;document.head.appendChild(e)})}
 async function tabbyWidget(kind,sel,amount){if(!TABBY()||!document.querySelector(sel))return;await loadJS(kind==='card'?'https://checkout.tabby.ai/tabby-card.js':'https://checkout.tabby.ai/tabby-promo.js');try{const o={selector:sel,currency:'AED',price:amount.toFixed(2),lang:ar()?'ar':'en',publicKey:TABBY_PK,merchantCode:TABBY_MC};if(kind==='card')new TabbyCard(o);else new TabbyPromo({...o,source:kind})}catch(e){}}
@@ -452,7 +453,7 @@ function route(){
   if(!D)return;const h=decodeURIComponent(location.hash.slice(1));let out='';LIST=[];
   if(!h){out=home()}
   else if(h.startsWith('c-')&&cat(h.slice(2))){const k=h.slice(2);nav(k);LIST=D.items.filter(i=>i.k===k&&!i.x);out=listing(cname(k),LIST,cname(k))}
-  else if(h.startsWith('p-')){out=product(h.slice(2))}
+  else if(h.startsWith('p-')){trk('view',h.slice(2));out=product(h.slice(2))}
   else if(h==='deals'){nav('');LIST=D.items.filter(i=>!i.x).sort((a,b)=>(b.r-b.o)-(a.r-a.o));out=listing(offerOn()?T('كل عروض نهاية السنة','All year-end deals'):T('كل المنتجات','All products'),LIST,offerOn()?T('العروض','Deals'):T('كل المنتجات','All products'))}
   else if(h==='wishlist'){nav('');LIST=wl.map(byC).filter(Boolean);out=listing(T('قائمة المفضلة','Wishlist'),LIST,T('المفضلة','Wishlist'))}
   else if(h==='search'){nav('');LIST=D.items.filter(i=>!i.x&&match(i,q));out=listing(T('نتائج البحث: ','Search results: ')+q,LIST,T('بحث','Search'))}
@@ -492,8 +493,8 @@ function fsMeter(t){
   if(el){el.hidden=!show;el.classList.toggle('ok',ok);if(show)el.innerHTML=msg+track+(ok?'':`<button type="button" class="kc" data-closecart>${T('كمّل التسوق','Keep shopping')}</button>`)}
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2600)}
-function openCart(o){$('#drawer').classList.toggle('open',o);$('#ov').classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o)}
-function addC(c,n){cart[c]=(cart[c]||0)+n;st.set('vx-cart',cart);renderCart();document.querySelectorAll(`[data-add="${c}"]`).forEach(b=>{b.classList.add('in');b.textContent=T('في السلة ✓','In cart ✓')});const tt=totals(),lf=fsLeft(tt);toast(T('أُضيف إلى السلة: ','Added to cart: ')+c+(D.free_over?(lf?T(` · باقي AED ${fmt(lf)} للتوصيل المجاني`,` · AED ${fmt(lf)} to free delivery`):T(' · التوصيل مجاني 🎉',' · Free delivery 🎉')):''))}
+function openCart(o){if(o&&Object.keys(cart).length)trk('open');$('#drawer').classList.toggle('open',o);$('#ov').classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o)}
+function addC(c,n){cart[c]=(cart[c]||0)+n;if(n>0)trk('cart',c);st.set('vx-cart',cart);renderCart();document.querySelectorAll(`[data-add="${c}"]`).forEach(b=>{b.classList.add('in');b.textContent=T('في السلة ✓','In cart ✓')});const tt=totals(),lf=fsLeft(tt);toast(T('أُضيف إلى السلة: ','Added to cart: ')+c+(D.free_over?(lf?T(` · باقي AED ${fmt(lf)} للتوصيل المجاني`,` · AED ${fmt(lf)} to free delivery`):T(' · التوصيل مجاني 🎉',' · Free delivery 🎉')):''))}
 function tick(){const c=countdown(),b=$('#tbOffer');if(!b)return;b.hidden=!c;if(c)$('#cd1').textContent=T(`${c.d} يوم ${c.h} ساعة ${c.m} دقيقة`,`${c.d}d ${c.h}h ${c.m}m`)}
 function setLang(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('vx-lang',l)}catch(e){}$('#q').placeholder=T('ابحث عن لعبة أو كود، مثلاً زحليقة أو VX-001','Search toys or codes, e.g. slide or VX-001');route();renderCart()}
 
@@ -511,7 +512,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{if(e.target.id==='sort'){st.set('vx-sort',e.target.value);drawGrid()}});
 document.addEventListener('input',e=>{if(e.target.id==='fmin'||e.target.id==='fmax')drawGrid()});
-document.addEventListener('submit',async e=>{if(e.target.id!=='coForm')return;e.preventDefault();if(!PAY_URL)return;
+document.addEventListener('submit',async e=>{if(e.target.id!=='coForm')return;e.preventDefault();if(!PAY_URL)return;trk('pay');
   const f=new FormData(e.target),c=Object.fromEntries(f.entries());CU=c;st.set('vx-cu',c);const b=e.target.querySelector('button');b.disabled=true;b.textContent=T('جاري التحويل لصفحة الدفع...','Opening payment page...');$('#coErr').textContent='';const tb=c.pm==='tabby';delete c.pm;
   try{const r=await fetch(PAY_URL+(tb?'/tabby-checkout':'/checkout'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,customer:c,lang:ar()?'ar':'en'})});const j=await r.json();
     if(j.error==='rejected'){b.disabled=false;b.textContent=payLabel(PM);$('#coErr').textContent=T('للأسف تابي ما وافقت على هالطلب. فيك تدفع بالبطاقة أو تطلب عبر الواتساب.','Sorry, Tabby could not approve this order. You can pay by card or order on WhatsApp.');return}
@@ -540,5 +541,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
 }
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b07f729f171e4d9d9a9e96ba3614da0e"}'></script><!-- End Cloudflare Web Analytics -->
+<script>document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.b-wa'))trk('wa')});</script>
 </body>
 </html>
