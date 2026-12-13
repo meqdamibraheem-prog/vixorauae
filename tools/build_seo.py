@@ -28,7 +28,7 @@ def inc(v):
 PAGE = """<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{na} | {c} | متجر فيكسورا</title>
-<meta name="description" content="{na} ({ne}) – {dim}السعر {now} AED غير شامل الضريبة. توصيل وتركيب في كل الإمارات من فيكسورا.">
+<meta name="description" content="{na} ({ne}) – {dim}السعر {now} AED شامل الضريبة. توصيل وتركيب في كل الإمارات من فيكسورا.">
 <link rel="canonical" href="{url}"><link rel="icon" type="image/png" href="/logo-icon.png">
 <meta property="og:type" content="product"><meta property="og:title" content="{na} – {now} AED">
 <meta property="og:description" content="{ne} · {c} · Vixora UAE"><meta property="og:image" content="{img}"><meta property="og:url" content="{url}">
@@ -47,10 +47,10 @@ ul{{padding-inline-start:18px;font-size:14px;color:#4A3A66}}@media(max-width:700
 <div class="card"><img src="{img}" alt="{na}" width="800" height="800">
 <div><h1>{na}</h1><p class="en" lang="en" dir="ltr">{ne}</p>
 <div class="m">{c}{dimline}</div>
-<div class="p" dir="ltr" style="text-align:right" id="pr">{now} AED{strike}</div><div class="m">غير شامل ضريبة القيمة المضافة 5%</div>
+<div class="p" dir="ltr" style="text-align:right" id="pr">{now} AED{strike}</div><div class="m">شامل ضريبة القيمة المضافة 5%</div>
 <a class="b v" href="/store/#p-{c}">اطلب من المتجر / Order in store</a>
 <a class="b g" href="https://wa.me/{wa}?text={wamsg}" rel="noopener">اسأل على واتساب / Ask on WhatsApp</a>
-<ul><li>توصيل وتركيب في كل الإمارات</li><li>توصيل مجاني للطلبات من AED 3,500</li><li>دفع آمن بالبطاقة أو Apple Pay</li></ul>
+<ul><li>توصيل وتركيب في كل الإمارات</li><li>توصيل مجاني للطلبات من AED {free_inc}</li><li>دفع آمن بالبطاقة أو Apple Pay</li></ul>
 </div></div></div>
 <script>/* offer ended before this page was rebuilt: show the regular price */
 (function(){{var E="{ends}";if(E&&Date.now()>new Date(E).getTime()){{document.getElementById("pr").textContent="{reg} AED"}}}})();</script>
@@ -96,8 +96,8 @@ for it in items:
     open(f"store/p/{c}/index.html", "w", encoding="utf-8").write(PAGE.format(
         na=e(it["na"]), ne=e(it["ne"]), c=c, k=k, cat=e(cat), url=url, img=img,
         dim=e(f"المقاس {dim}. ") if dim else "", dimline=e(f" · {dim}") if dim else "",
-        now=money(now_p), reg=money(it["r"]),
-        strike=f"<s>{money(it['r'])}</s>" if offer_on and it["o"] < it["r"] else "",
+        now=money(inc(now_p)), reg=money(inc(it["r"])), free_inc=f"{round(D.get('free_over',3500)*(1+VAT)):,}",
+        strike=f"<s>{money(inc(it['r']))}</s>" if offer_on and it["o"] < it["r"] else "",
         ends=ends if offer_on else "", wa=WA,
         wamsg=quote(f"Hello Vixora, I'm interested in {c} – {it['ne']}"),
         ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")))
