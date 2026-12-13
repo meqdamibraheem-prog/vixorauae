@@ -60,7 +60,7 @@ ul{{padding-inline-start:18px;font-size:14px;color:#4A3A66}}@media(max-width:700
 from urllib.parse import quote
 
 shutil.rmtree("store/p", ignore_errors=True)
-urls = [f"{SITE}/", f"{SITE}/store/"]
+urls = [f"{SITE}/", f"{SITE}/store/", f"{SITE}/store/policies/"]
 feed = []
 for it in items:
     c = it["c"]; k = it["k"]
