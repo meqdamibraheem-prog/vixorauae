@@ -523,7 +523,7 @@ $('#ov').addEventListener('click',()=>openCart(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
 window.addEventListener('hashchange',route);
 // Fast-reply promise only during sales hours (UAE time); otherwise a plain message.
-const SALES_FROM=10,SALES_TO=18;
+const SALES_FROM=8,SALES_TO=18;
 (function(){let h=12;try{h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Dubai'}).format(new Date())}catch(_){}const el=$('#wabSub');if(el&&!(h>=SALES_FROM&&h<SALES_TO)){el.remove();const d=document.querySelector('.wab .av i');if(d)d.remove()}})();
 setTimeout(()=>{let off=null;try{off=sessionStorage.getItem('vx-wab')}catch(_){}if(off!=='0'){$('#wab').hidden=false;if(matchMedia('(max-width:600px)').matches)setTimeout(()=>{$('#wab').hidden=true},8000)}},3000);
 // Coming back from the payment page with the browser Back button: rebuild the cart so the pay button works again.
