@@ -58,6 +58,18 @@ ul{{padding-inline-start:18px;font-size:14px;color:#4A3A66}}@media(max-width:700
 """
 
 from urllib.parse import quote
+from PIL import Image
+
+def gimg(c):
+    """800x800 white square copy for Google (min size rules); store images stay untouched."""
+    src, dst = f"store/img/{c}.jpg", f"store/img/g/{c}.jpg"
+    if os.path.exists(src) and (not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src)):
+        os.makedirs("store/img/g", exist_ok=True)
+        im = Image.open(src).convert("RGB"); im.thumbnail((10000, 10000))
+        k = 740 / max(im.size); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        bg = Image.new("RGB", (800, 800), "white"); bg.paste(im, ((800 - im.width) // 2, (800 - im.height) // 2))
+        bg.save(dst, quality=88)
+    return f"{SITE}/{dst}"
 
 shutil.rmtree("store/p", ignore_errors=True)
 urls = [f"{SITE}/", f"{SITE}/store/", f"{SITE}/store/policies/"]
@@ -65,7 +77,7 @@ feed = []
 for it in items:
     c = it["c"]; k = it["k"]
     url = f"{SITE}/store/p/{c}/"
-    img = f"{SITE}/store/img/{c}.jpg"
+    img = gimg(c)
     now_p = it["o"] if offer_on else it["r"]
     cat = cats.get(k, {}).get("ar", k); cat_en = cats.get(k, {}).get("en", k)
     dim = it.get("d") or ""
