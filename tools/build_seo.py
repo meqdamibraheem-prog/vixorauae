@@ -114,6 +114,15 @@ for it in items:
         f"<g:brand>Vixora</g:brand><g:mpn>{c}</g:mpn><g:identifier_exists>no</g:identifier_exists>"
         f"<g:product_type>{e(cat_en)}</g:product_type><g:google_product_category>Toys &amp; Games &gt; Toys &gt; Activity Toys</g:google_product_category></item>")
 
+# Hidden (old) products: keep their old links working by sending visitors to the same category
+for it in D["items"]:
+    if not it.get("x"): continue
+    os.makedirs(f"store/p/{it['c']}", exist_ok=True)
+    open(f"store/p/{it['c']}/index.html", "w", encoding="utf-8").write(
+        f'<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        f'<meta http-equiv="refresh" content="0;url=/store/#c-{it["k"]}"><title>متجر فيكسورا</title></head>'
+        f'<body><a href="/store/#c-{it["k"]}">متجر فيكسورا</a></body></html>')
+
 open("store/feed.xml", "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>'
     f"<title>Vixora Store</title><link>{SITE}/store/</link><description>Vixora UAE play equipment</description>"
