@@ -193,6 +193,9 @@ html[dir=rtl] .now{direction:ltr;unicode-bidi:isolate}
 .bar select,.bar input{border:1.5px solid #DCD2F2;border-radius:10px;padding:7px 10px;background:#fff;font-size:14.5px}
 .bar input{width:110px}
 .bar .cnt{margin-inline-start:auto;color:var(--soft)}
+.bar .clr{background:none;border:0;color:var(--v);text-decoration:underline;cursor:pointer;font:inherit;padding:4px}
+.finder{background:#fff;border:1.5px solid #E6DEF7;box-shadow:0 6px 20px rgba(60,30,120,.06);margin:4px 0 0}.finder>b{font-size:16px;margin-inline-end:4px}.finder .btn{margin-inline-start:auto;padding:9px 18px}
+@media(max-width:640px){.finder label{flex:1 1 45%}.finder select{flex:1;min-width:0}.finder .btn{flex:1 1 100%;margin:0}}
 .pd{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;padding:18px 0 10px}
 .pd .big{background:var(--tile);border-radius:22px;aspect-ratio:4/3;display:grid;place-items:center;position:relative}
 .pd .big img{width:100%;height:100%;object-fit:contain;padding:18px}
@@ -376,7 +379,43 @@ function byPct(a,b){return ((b.r-b.o)/b.r-(a.r-a.o)/a.r)||(price(a)-price(b))}
 // 2026-12-16: front of the store shows mid-range toys (AED 500–3,000 incl. VAT) first; very cheap and very expensive items go after
 const BAND_LO=500,BAND_HI=3000;function fd(i){const p=inc(price(i));return p<BAND_LO?BAND_LO/Math.max(p,1):p>BAND_HI?p/BAND_HI:1}function fr(a,b){return (fd(a)-fd(b))||byPct(a,b)}
 // mix prices inside the band: take turns from 500–1k, 1k–1.5k, 1.5k–2k, 2k–3k (best deal first in each), then the rest
-function mix(L){const B=[[],[],[],[]],R=[];L.forEach(i=>{if(fd(i)!==1){R.push(i);return}const p=inc(price(i));B[p<1000?0:p<1500?1:p<2000?2:3].push(i)});B.forEach(b=>b.sort(byPct));const o=[];for(let k=0;B.some(b=>k<b.length);k++)B.forEach(b=>{if(k<b.length)o.push(b[k])});return o.concat(R.sort(fr))}
+// STANDING RULE (Miqdam, 2026-12-16) – do not undo: the store front changes on every visit/refresh, but only ever shows
+// mid-range items (AED 500–3,000 incl. VAT) up front; very cheap (<500) and very expensive (>3,000) items never lead.
+// Order inside the band is random per visit, items this visitor saw on recent visits go last, deals get a small boost.
+const SEEN=st.get('vx-seen',[]),SEENS=new Set(SEEN),RK={},MOFF=Math.random()*4|0;
+function rk(i){return RK[i.c]??(RK[i.c]=Math.random()*(SEENS.has(i.c)?.3:1)*(1+(offerOn()?(i.p||0):0)/25))}
+function byRk(a,b){return rk(b)-rk(a)}
+function markSeen(L){L.forEach(i=>{const k=SEEN.indexOf(i.c);if(k>=0)SEEN.splice(k,1);SEEN.push(i.c)});while(SEEN.length>260)SEEN.shift();st.set('vx-seen',SEEN)}
+function mix(L){const B=[[],[],[],[]],R=[];L.forEach(i=>{if(fd(i)!==1){R.push(i);return}const p=inc(price(i));B[p<1000?0:p<1500?1:p<2000?2:3].push(i)});B.forEach(b=>b.sort(byRk));const o=[];for(let k=0;B.some(b=>k<b.length);k++)for(let j=0;j<4;j++){const b=B[(j+MOFF)%4];if(k<b.length)o.push(b[k])}return o.concat(R.sort(fr))}
+// Filters: age, who it suits (boys/girls – never the word "جنس"), price incl. VAT. Tags are worked out from name + category,
+// so new price lists are tagged automatically. Items not specific to boys or girls show under both.
+const F={a:'',g:'',lo:0,hi:0},AGEC={},
+AGES=[['0','رضّع (0–2 سنة)','Babies (0–2)'],['1','صغار (2–5 سنوات)','Toddlers (2–5)'],['2','أطفال (5–12 سنة)','Kids (5–12)'],['3','كبار وعائلة (+12)','Teens & adults (12+)']],
+PRS=[['','أي سعر','Any price'],['0-500','أقل من 500','Under 500'],['500-1000','500 – 1,000','500 – 1,000'],['1000-3000','1,000 – 3,000','1,000 – 3,000'],['3000-5000','3,000 – 5,000','3,000 – 5,000'],['5000-','أكثر من 5,000','Over 5,000']];
+function ageOf(i){if(AGEC[i.c])return AGEC[i.c];const n=(i.ne||'').toLowerCase(),k=i.k,t=r=>r.test(n);
+ const h=+(n.match(/(\d+)\s*cm high/)||[])[1]||0,ft=+(n.match(/(\d+)\s*ft/)||[])[1]||0,se=+(n.match(/(\d+)\s*cm seat/)||[])[1]||0;let a;
+ if(k==='parts')a=[];
+ else if(k==='fitness'||k==='dining'||k==='benches'||t(/fitness mini trampoline/))a=[3];
+ else if(t(/baby doll/))a=[1,2];
+ else if(t(/baby|infant|potty|high chair|booster|playpen|rocking (animal|dinosaur|rooster)/))a=t(/3-seat|swing set/)?[0,1,2]:[0,1];
+ else if(k==='softplay')a=t(/rubber|floor mat|foam mat|puzzle/)?[0,1,2]:[0,1];
+ else if(k==='trampolines')a=t(/kids/)?[1]:ft&&ft<=8?[1,2]:[2,3];
+ else if(k==='slides')a=h?(h<=90?[1]:h<=120?[1,2]:[2]):t(/small/)?[1]:t(/large|long/)?[2]:[1,2];
+ else if(k==='inflatables')a=t(/arch|dancer|mascot|clown model/)?[3]:t(/football|volleyball|zorb|bubble|roller|banana|darts|water seesaw/)?[2,3]:t(/giant|large|fun city|climbing|water park|water slide/)?[2]:[1,2];
+ else if(k==='swings')a=t(/family|bench swing|nest/)?[1,2,3]:t(/climb|monkey|rings|net|dome|spinning pole|course/)?[2]:[1,2];
+ else if(k==='riders')a=t(/tricycle|pull cart/)?[1]:[1,2];
+ else if(k==='playground')a=t(/small/)?[1]:t(/large|multi-tower/)?[2]:[1,2];
+ else if(k==='water')a=t(/small/)?[1]:t(/large/)?[2,3]:[1,2];
+ else if(k==='furniture')a=se?(se<=28?[1]:se<=35?[1,2]:[2]):t(/school desk|whiteboard/)?[2]:t(/nap bed|bunny/)?[1]:t(/cabinet|drawer/)?[1,2,3]:[1,2];
+ else if(k==='toys')a=t(/connect-four/)?[2,3]:t(/stepper|treadmill|air walker|hula|rock wall|backboard|cones|balance/)?[2]:t(/soft play centre/)?[0,1,2]:t(/ball pit|ball pool|fence|tunnel/)?[0,1]:t(/indoor slide|indoor swing|elephant slide|plastic play|playhouse|spinning bowl|stepping stones/)?[1]:t(/wagon/)?[1,2,3]:[1,2];
+ else a=[1,2];return AGEC[i.c]=a}
+function forOf(i){const n=(i.ne||'').toLowerCase();if(/police|fire station/.test(n))return 'b';const G=/princess|pink|beauty|baby doll|dollhouse|kitchen|shop play|butterfly|swan|unicorn/.test(n),B=/race|tractor|motor|jeep|rocket|dinosaur|football|truck|spring rider helicopter/.test(n);return G&&!B?'g':B&&!G?'b':''}
+function passF(i){const p=inc(price(i));return p>=(F.lo||0)&&(!F.hi||p<=F.hi)&&(!F.a||ageOf(i).includes(+F.a))&&(!F.g||!forOf(i)||forOf(i)===F.g)}
+function prKey(){const k=(F.lo||0)+'-'+(F.hi||'');return k==='0-'?'':(PRS.find(x=>x[0]===k)?k:'x')}
+function fSel(id,opts,val){return `<select id="${id}">${opts.map(o=>`<option value="${o[0]}"${o[0]===val?' selected':''}>${T(o[1],o[2])}</option>`).join('')}</select>`}
+function fControls(pre){return `<label>${T('العمر','Age')} ${fSel(pre+'Age',[['',T('كل الأعمار','All ages'),T('كل الأعمار','All ages')],...AGES],F.a)}</label>
+  <label>${T('مناسبة لـ','Suits')} ${fSel(pre+'For',[['','الكل','Everyone'],['b','الأولاد','Boys'],['g','البنات','Girls']],F.g)}</label>
+  <label>${T('السعر','Price')} ${fSel(pre+'Pr',prKey()==='x'?[...PRS,['x','مخصص','Custom']]:PRS,prKey())}</label>`}
 const CATAR={softplay:'ألعاب إسفنجية وأرضيات'};
 
 function heart(c){const on=wl.includes(c);return `<button class="heart${on?' on':''}" data-wl="${c}" aria-label="Wishlist"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></button>`}
@@ -408,31 +447,36 @@ function home(){
     <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></i><span><b>${T('استشارة مجانية','Free advice')}</b>${T('على الواتساب','On WhatsApp')}</span></div>
   </div></section>`;
   const cats=`<section class="sec"><div class="wrap"><div class="sh"><h2>${T('تسوّق حسب القسم','Shop by category')}</h2></div><div class="cats">`+D.cats.map(c=>{const n=D.items.filter(i=>i.k===c.k&&!i.x).length;return `<a class="cat" href="#c-${c.k}"><img loading="lazy" src="${src(CATIMG[c.k])}" alt=""><b>${esc(T(CATAR[c.k]||c.ar,c.en))}</b><span>${n} ${T('منتج','items')}</span></a>`}).join('')+`</div></div></section>`;
-  const best=mix(D.items.filter(i=>!i.x&&fd(i)===1)).slice(0,10);
-  const under=D.items.filter(i=>!i.x&&inc(price(i))<1000&&inc(price(i))>=BAND_LO).sort(byPct).slice(0,12);
+  const used=new Set(),take=(L,n)=>{const o=L.filter(i=>!used.has(i.c)).slice(0,n);if(o.length<n)o.push(...L.filter(i=>used.has(i.c)&&!o.includes(i)).slice(0,n-o.length));o.forEach(i=>used.add(i.c));return o};
+  const best=take(mix(D.items.filter(i=>!i.x&&fd(i)===1)),10);
+  const under=take(D.items.filter(i=>!i.x&&inc(price(i))<1000&&inc(price(i))>=BAND_LO).sort(byRk),12);
   const u1k=`<section class="sec"><div class="wrap"><div class="sh"><h2>${T('تحت 1,000 درهم','Under AED 1,000')}</h2><a href="#u1k">${T('عرض الكل','View all')}</a></div><div class="rail">${under.map(card).join('')}</div></div></section>`;
-  const deals=`<section class="sec"><div class="wrap"><div class="sh"><h2>${on?T('أقوى عروض نهاية السنة','Top year-end deals'):T('منتجات مميزة','Featured products')}<small>${on?T('أعلى نسبة خصم','Highest % off'):''}</small></h2><a href="#deals">${T('عرض الكل','View all')}</a></div><div class="rail">${best.map(card).join('')}</div></div></section>`;
-  const rows=D.cats.map(c=>{const its=mix(D.items.filter(i=>i.k===c.k&&!i.x)).slice(0,10);return `<section class="sec"><div class="wrap"><div class="sh"><h2>${esc(T(c.ar,c.en))}</h2><a href="#c-${c.k}">${T('عرض الكل','View all')} (${D.items.filter(i=>i.k===c.k&&!i.x).length})</a></div><div class="rail">${its.map(card).join('')}</div></div></section>`}).join('');
+  const deals=`<section class="sec"><div class="wrap"><div class="sh"><h2>${on?T('أقوى عروض نهاية السنة','Top year-end deals'):T('منتجات مميزة','Featured products')}<small>${T('تتجدد مع كل زيارة','Fresh picks every visit')}</small></h2><a href="#deals">${T('عرض الكل','View all')}</a></div><div class="rail">${best.map(card).join('')}</div></div></section>`;
+  const rows=D.cats.map(c=>{const its=take(mix(D.items.filter(i=>i.k===c.k&&!i.x)),10);return `<section class="sec"><div class="wrap"><div class="sh"><h2>${esc(T(c.ar,c.en))}</h2><a href="#c-${c.k}">${T('عرض الكل','View all')} (${D.items.filter(i=>i.k===c.k&&!i.x).length})</a></div><div class="rail">${its.map(card).join('')}</div></div></section>`}).join('');
   const custom=`<section class="sec"><div class="wrap"><div class="bar" style="padding:20px 22px;justify-content:space-between"><span style="flex:1 1 380px"><b style="font-size:17px">${T('مشاريع حسب الطلب','Custom projects')}</b><br>${T('ألعاب خشبية، أرضيات مطاطية EPDM من 235 AED/م²، مظلات من 225 AED/م²، ألعاب إسفنجية وملاعب رياضية حسب مساحتك.','Custom wooden play, EPDM flooring from 235 AED/m², shades from 225 AED/m², soft play and sports courts made to your space.')}</span><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA_CUSTOM}?text=${encodeURIComponent('Hello Vixora, I would like a quotation for a custom project.')}">${T('اطلب عرض سعر','Request a quote')}</a></div></div></section>`;
   const proj=`<section class="sec"><div class="wrap"><div class="sh"><h2>${T('من مشاريعنا المنفّذة','From our installed projects')}<small>${T('صور حقيقية من مواقع ركّبنا فيها','Real photos from sites we installed')}</small></h2><a href="/#projects">${T('المزيد','More')}</a></div><div class="proj">`+[1,2,3,4,5,6,7,8,9,10,11].map(n=>`<img loading="lazy" src="/project-playground-${String(n).padStart(2,'0')}.jpg" alt="${T('مشروع ملعب من تركيب فيكسورا','Playground installed by Vixora')}">`).join('')+`</div></div></section>`;
-  return hero+cats+deals+u1k+/*proj hidden 2026-12-15*/custom+rows;
+  markSeen([...used].map(byC).filter(Boolean));
+  const finder=`<section class="sec"><div class="wrap"><div class="bar finder"><b>${T('لاقي اللعبة المناسبة','Find the right toy')}</b>${fControls('h')}<a class="btn b-v" id="hGo" href="#deals">${T('اعرض الألعاب','Show toys')}</a></div></div></section>`;
+  return hero+finder+cats+deals+u1k+/*proj hidden 2026-12-15*/custom+rows;
 }
 function listing(title,items,crumb,key){
-  const sort=st.get('vx-sort','f'),min=+($('#fmin')?.value||0),max=+($('#fmax')?.value||0);
   return `<div class="wrap"><div class="crumbs"><a href="#">${T('الرئيسية','Home')}</a> / ${esc(crumb)}</div>
   <div class="sh" style="margin-top:10px"><h2>${esc(title)}</h2></div>
   <div class="bar"><label>${T('ترتيب','Sort')}: <select id="sort"><option value="f">${T('الأنسب','Recommended')}</option><option value="lo">${T('السعر: من الأقل','Price: low to high')}</option><option value="hi">${T('السعر: من الأعلى','Price: high to low')}</option><option value="sv">${T('أكبر توفير','Biggest saving')}</option></select></label>
-  <label>${T('السعر من','Price from')} <input id="fmin" type="number" inputmode="numeric" min="0" placeholder="0"></label><label>${T('إلى','to')} <input id="fmax" type="number" inputmode="numeric" min="0" placeholder="∞"></label>
-  <span class="cnt" id="cnt"></span></div><div class="grid" id="grid"></div></div>`;
+  ${fControls('f')}
+  <label>${T('من','From')} <input id="fmin" type="number" inputmode="numeric" min="0" placeholder="0" value="${F.lo||''}"></label><label>${T('إلى','to')} <input id="fmax" type="number" inputmode="numeric" min="0" placeholder="∞" value="${F.hi||''}"></label>
+  <button type="button" class="clr" id="fClr" hidden>${T('مسح الفلاتر','Clear filters')}</button><span class="cnt" id="cnt"></span></div><div class="grid" id="grid"></div></div>`;
 }
 let LIST=[];
 function drawGrid(){
-  const s=$('#sort')?.value||'f',mn=+($('#fmin')?.value||0),mx=+($('#fmax')?.value||0);
-  let L=LIST.filter(i=>price(i)>=mn&&(!mx||price(i)<=mx));
+  const s=$('#sort')?.value||'f';
+  let L=LIST.filter(passF);
   if(s==='f')L=mix(L);if(s==='lo')L.sort((a,b)=>price(a)-price(b));if(s==='hi')L.sort((a,b)=>price(b)-price(a));if(s==='sv')L.sort((a,b)=>(b.r-b.o)-(a.r-a.o));
-  $('#grid').innerHTML=L.length?L.map(card).join(''):`<p class="empty">${T('لا توجد نتائج','No items found')}</p>`;
+  $('#grid').innerHTML=L.length?L.map(card).join(''):`<p class="empty">${T('لا توجد نتائج بهالفلاتر','No items match these filters')}</p>`;
   $('#cnt').textContent=L.length+' '+T('منتج','items');
+  const c=$('#fClr');if(c)c.hidden=!(F.a||F.g||F.lo||F.hi);
 }
+function readF(pre){const a=$('#'+pre+'Age'),g=$('#'+pre+'For'),p=$('#'+pre+'Pr');if(a)F.a=a.value;if(g)F.g=g.value;if(p&&p.value!=='x'){const[l,h]=p.value.split('-');F.lo=+l||0;F.hi=+h||0}}
 function match(i,s){s=s.toLowerCase().trim();if(!s)return true;const h=(i.c+' '+i.c.replace('-','')+' '+i.ne+' '+i.na+' '+i.d+' '+cname(i.k)).toLowerCase();return s.split(/\s+/).every(w=>h.includes(w))}
 function product(c){
   const it=byC(c);if(!it){const h=D.items.find(i=>i.c===c);return h?`<p class="empty">${T('هذا المنتج غير متوفر حالياً.','This product is currently unavailable.')} <a href="#c-${h.k}">${T('شوف منتجات مشابهة','See similar products')}</a></p>`:`<p class="empty">${T('المنتج غير موجود','Product not found')}</p>`}
@@ -528,8 +572,10 @@ document.addEventListener('click',e=>{
   const qb=e.target.closest('[data-q]');if(qb){const c=qb.dataset.q;cart[c]=(cart[c]||0)+ +qb.dataset.d;if(cart[c]<1)delete cart[c];st.set('vx-cart',cart);renderCart();return}
   const rm=e.target.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];st.set('vx-cart',cart);renderCart();route();return}
 });
-document.addEventListener('change',e=>{if(e.target.id==='sort'){st.set('vx-sort',e.target.value);drawGrid()}});
-document.addEventListener('input',e=>{if(e.target.id==='fmin'||e.target.id==='fmax')drawGrid()});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='sort'){st.set('vx-sort',e.target.value);drawGrid()}
+  if(id==='fAge'||id==='fFor'||id==='fPr'){readF('f');if(id==='fPr'){$('#fmin').value=F.lo||'';$('#fmax').value=F.hi||''}drawGrid()}});
+document.addEventListener('input',e=>{if(e.target.id==='fmin'||e.target.id==='fmax'){F.lo=+$('#fmin').value||0;F.hi=+$('#fmax').value||0;const p=$('#fPr');if(p){const k=prKey();if(k==='x'&&!p.querySelector('[value=x]'))p.insertAdjacentHTML('beforeend',`<option value="x">${T('مخصص','Custom')}</option>`);p.value=k}drawGrid()}});
+document.addEventListener('click',e=>{if(e.target.closest('#hGo'))readF('h');if(e.target.closest('#fClr')){F.a=F.g='';F.lo=F.hi=0;route()}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='coForm')return;e.preventDefault();if(!PAY_URL)return;trk('pay');
   const f=new FormData(e.target),c=Object.fromEntries(f.entries());CU=c;st.set('vx-cu',c);const b=e.target.querySelector('button');b.disabled=true;b.textContent=T('جاري التحويل لصفحة الدفع...','Opening payment page...');$('#coErr').textContent='';const tb=c.pm==='tabby';delete c.pm;
   try{const r=await fetch(PAY_URL+(tb?'/tabby-checkout':'/checkout'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,customer:c,lang:ar()?'ar':'en',expect:Math.round(totals().tot*100)/100})});const j=await r.json();
