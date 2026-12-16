@@ -6,14 +6,15 @@ from policies_text import SECTIONS
 
 D = json.load(open("store/products.json", encoding="utf-8"))
 vat = D["vat"]
-del_inc = f"{round(D['delivery'] * (1 + vat), 2):,.2f}"
+del_inc = f"{round(D['delivery'] * (1 + vat)):,}"
 free_inc = f"{round(D['free_over'] * (1 + vat)):,}"
-f = lambda t: t.format(del_inc=del_inc, free_inc=free_inc)
+ins_inc = f"{round(D.get('install', 0) * (1 + vat)):,}"
+f = lambda t: t.format(del_inc=del_inc, free_inc=free_inc, ins_inc=ins_inc)
 
 
 def js(t):
-    return (t.replace("'", "\\'").replace("{del_inc}", "'+m2(inc(D.delivery))+'")
-            .replace("{free_inc}", "'+fmt(inc(D.free_over))+'"))
+    return (t.replace("'", "\\'").replace("{del_inc}", "'+fmt(inc(D.delivery))+'")
+            .replace("{free_inc}", "'+fmt(inc(D.free_over))+'").replace("{ins_inc}", "'+fmt(inc(D.install||0))+'"))
 
 
 body = "".join(f"\n  <h2>${{T('{js(a)}','{js(b)}')}}</h2><ul>"
