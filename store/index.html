@@ -10,6 +10,13 @@
 <link rel="manifest" href="/store/manifest.json">
 <meta name="theme-color" content="#7B3FE4">
 <link rel="canonical" href="https://www.vixorauae.com/store/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vixora UAE">
+<meta property="og:url" content="https://www.vixorauae.com/store/">
+<meta property="og:title" content="متجر فيكسورا | Vixora Store – ألعاب الحدائق والأطفال في الإمارات">
+<meta property="og:description" content="ألعاب حدائق، زحاليق، مراجيح وترامبولين مع التوصيل والتركيب في كل الإمارات. Playgrounds, slides, swings &amp; trampolines with delivery and installation across the UAE.">
+<meta property="og:image" content="https://www.vixorauae.com/shade-playground.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -603,9 +610,10 @@ window.addEventListener('focus',()=>setTimeout(resetPay,300));
 let l=null;try{l=(localStorage.getItem('vx-lang')||'').replace(/"/g,'')}catch(e){}if(l!=='ar'&&l!=='en')l=null;if(l){html.lang=l;html.dir=l==='ar'?'rtl':'ltr'}
 fetch('/store/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;D.cats.sort((a,b)=>CORD.indexOf(a.k)-CORD.indexOf(b.k));for(const c in cart)if(!byC(c))delete cart[c];setLang(html.lang);setInterval(tick,30000)});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/store/sw.js',{scope:'/store/'}).catch(()=>{})}
+// WhatsApp button clicks counted (listener must sit inside this block, where trk lives).
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.b-wa'))trk('wa')});
 }
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b07f729f171e4d9d9a9e96ba3614da0e"}'></script><!-- End Cloudflare Web Analytics -->
-<script>document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.b-wa'))trk('wa')});</script>
 </body>
 </html>
