@@ -50,7 +50,7 @@ async function go(){
   if(inv.rows&&inv.rows.length){
     for(const [i,x] of inv.rows.entries()){const amt=r2(x.p*x.q),v=r2(amt*0.05);sub+=amt;vat+=v;
       rows+=`<tr><td>${i+1}</td><td class=l>${esc(x.name)}${AR[x.code]?'<br><bdi dir=rtl>'+esc(AR[x.code])+'</bdi>':''}<br><small>${esc(x.code)}</small></td><td>${x.q}</td><td>${m2(x.p)}</td><td>${m2(amt)}</td><td>${m2(v)}</td><td>${m2(amt+v)}</td></tr>`}
-    const d=Number(inv.delivery||0);if(d){const dv=r2(d*1.05)-r2(d);rows+=`<tr><td>${inv.rows.length+1}</td><td class=l>Delivery &amp; installation<br><small><bdi dir=rtl>التوصيل والتركيب</bdi></small></td><td>1</td><td>${m2(d)}</td><td>${m2(d)}</td><td>${m2(dv)}</td><td>${m2(r2(d*1.05))}</td></tr>`;sub+=d;vat+=dv}
+    const d=Number(inv.delivery||0);if(d){const dv=r2(d*1.05)-r2(d);rows+=`<tr><td>${inv.rows.length+1}</td><td class=l>${d*1.05<449?'Delivery':'Delivery &amp; installation'}<br><small><bdi dir=rtl>${d*1.05<449?'التوصيل':'التوصيل والتركيب'}</bdi></small></td><td>1</td><td>${m2(d)}</td><td>${m2(d)}</td><td>${m2(dv)}</td><td>${m2(r2(d*1.05))}</td></tr>`;sub+=d;vat+=dv}
   }else{const ex=r2(total/1.05);sub=ex;vat=r2(total-ex);rows=`<tr><td>1</td><td class=l>Vixora order – play equipment with delivery &amp; installation</td><td>1</td><td>${m2(ex)}</td><td>${m2(ex)}</td><td>${m2(vat)}</td><td>${m2(total)}</td></tr>`}
   // the invoice total is always the amount actually paid
   sub=r2(total-r2(vat));
