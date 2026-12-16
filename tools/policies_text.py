@@ -14,8 +14,8 @@ SECTIONS = [
          "Small items that need no installation (such as chairs, small toys and mats) are delivered to your door by courier: AED 35 for small items and AED 99 for bulky items incl. VAT, plus a small amount per extra piece, and never more than the delivery & installation fee. The courier fee is shown on each product page and in the cart before you pay."),
         ("إذا احتوى الطلب على أي منتج يحتاج تركيباً، يُحسب رسم التوصيل والتركيب مرة واحدة للطلب كله.",
          "If an order includes any item that needs installation, one delivery & installation fee covers the whole order."),
-        ("عادةً خلال 1 إلى 3 أيام عمل من تأكيد الطلب حسب التوفر، ونؤكد معك الموعد قبل التوصيل.",
-         "Usually within 1–3 business days of order confirmation, subject to availability; we confirm the date with you first."),
+        ("عادةً خلال 1 إلى 5 أيام عمل من تأكيد الطلب حسب التوفر، ونؤكد معك الموعد قبل التوصيل.",
+         "Usually within 1–5 business days of order confirmation, subject to availability; we confirm the date with you first."),
     ]),
     ("الإرجاع والاستبدال", "Returns & exchanges", [
         ("نظراً لأن منتجاتنا ألعاب كبيرة تُركّب في الموقع، لا نقبل الإرجاع أو الاستبدال لتغيير الرأي بعد تأكيد الطلب.",
